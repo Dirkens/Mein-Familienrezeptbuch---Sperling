@@ -201,6 +201,10 @@ ${top ? '' : Array.from({ length: 12 }, () => `<circle cx="${f((rand() - .5) * w
         o += plate(205, 125, 112) + `<g transform="translate(135 80)"><rect x="4" y="7" width="140" height="90" rx="8" fill="rgba(0,0,0,.12)"/>` + [['#5d3a1a', 0, 16], ['#fbf3e0', 14, 22], ['#c08a4e', 34, 16], ['#fbf3e0', 50, 22], ['#c08a4e', 72, 18]].map(([c, y, h]) => `<rect x="0" y="${y}" width="140" height="${h}" rx="5" fill="${c}"/>`).join('') + `</g>`;
         for (const [x, y] of [[118, 150], [130, 168], [292, 92]]) o += `<circle cx="${x}" cy="${y}" r="11" fill="#c2255c"/><circle cx="${x - 3}" cy="${y - 3}" r="3" fill="#fff" opacity=".35"/>`;
         o += fork(355, 120); break;
+      case 'kokoswuerfel':
+        o += plate(205, 125, 112);
+        for (const [x, y] of [[130, 95], [192, 78], [254, 95], [150, 152], [214, 142], [268, 158]]) o += `<rect x="${x - 24}" y="${y - 20}" width="52" height="48" rx="7" fill="rgba(0,0,0,.1)"/><rect x="${x - 26}" y="${y - 24}" width="52" height="48" rx="7" fill="#f3d36b"/>` + Array.from({ length: 60 }, () => `<rect x="${f(x - 26 + rand() * 48)}" y="${f(y - 24 + rand() * 45)}" width="6" height="2.4" rx="1" fill="#fffdf6" transform="rotate(${f(rand() * 180)} ${x} ${y})"/>`).join('');
+        break;
       case 'cookies':
         o += plate(205, 125, 110);
         for (const [x, y] of [[160, 88], [244, 88], [200, 128], [150, 165], [255, 165], [205, 190], [205, 58]]) o += `<circle cx="${x + 2}" cy="${y + 3}" r="27" fill="rgba(0,0,0,.1)"/><circle cx="${x}" cy="${y}" r="27" fill="#d9a85e"/>` + scatter(['hafer'], x, y, 20, 7, rand) + `<circle cx="${x - 6}" cy="${y - 6}" r="8" fill="#fff" opacity=".1"/>`;

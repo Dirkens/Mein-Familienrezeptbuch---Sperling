@@ -559,7 +559,7 @@ function viewDetail(r) {
   <div class="dwrap"><div class="hero">${pic(r)}<div class="photo-row"><label class="photo-btn" for="camIn">${I.cam}Foto aufnehmen</label><label class="photo-btn" for="photoIn">Aus Galerie</label>${photoOf(r) ? `<button class="photo-btn" data-act="rmPhoto" data-id="${r.id}">Foto löschen</button>` : ''}</div></div>
   <div class="dbody">
     <span class="tag" style="background:${CATS[r.cat].color};color:#fff">${CATS[r.cat].name}</span>${r.own ? ' <span class="tag o">eigenes Rezept</span>' : r.fam ? ' <span class="tag o">Familienrezept</span>' : ''}
-    <h2>${esc(r.t)}</h2><p class="lead">${esc(r.d)}</p>${r.src ? `<p class="hint">Quelle${r.img && !getPhoto(r.id) && photoOf(r) ? ' von Rezept und Foto' : ''}: <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.n)}</a></p>` : ''}
+    <h2>${esc(r.t)}</h2><p class="lead">${esc(r.d)}</p>${r.src ? `<p class="hint">Quelle${r.img && r.src.foto !== 0 && !getPhoto(r.id) && photoOf(r) ? ' von Rezept und Foto' : ''}: <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.n)}</a></p>` : ''}
     <div class="tags">${tagHtml(r)}</div>
     <div class="facts">
       <div class="fact"><small>Zeit</small><strong>${r.min} Min</strong></div>

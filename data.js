@@ -135,6 +135,8 @@ z('loeffelbiskuit', 'Löffelbiskuits', 'trocken', 'g', '#e8c98a', [390, 8, 80, 4
 z('schlagcreme', 'Pflanzliche Schlagcreme, aufschlagbar', 'pflanz', 'ml', '#fbf7ee', [280, 1, 8, 27, 0.5, 0.2, 10], { alt: 1, al: ['soja'], tip: 'Auf „aufschlagbar“ achten und gut gekühlt verwenden.' });
 z('himbeeren', 'Himbeeren', 'obst', 'g', '#c2255c', [43, 1.3, 5, 0.3, 5, 1, 40], { vc: 1 });
 z('kaffee', 'Kaffee oder Espresso, gemahlen', 'getraenke', 'g', '#3b2314', null, {});
+z('gfmehl', 'Mehlmischung, glutenfrei', 'trocken', 'g', '#f3ead8', [350, 4, 79, 1, 3, 1, 15], { tip: 'Normales Weizenmehl geht auch – dann ist das Gebäck nicht glutenfrei.' });
+z('lemoncurd', 'Lemon Curd, milchfrei', 'trocken', 'g', '#f5d020', [300, 1, 60, 6, 0, 0.2, 5], { al: ['ei'], tip: 'Klassischer Lemon Curd enthält Butter – auf „vegan“ oder „milchfrei“ achten. Oft im Marmeladen-Regal.' });
 z('puderzucker', 'Puderzucker', 'trocken', 'g', '#f7f5f0', [400, 0, 100, 0, 0, 0, 1], {});
 z('konfituere', 'Gelee oder Konfitüre (z. B. Johannisbeere)', 'trocken', 'g', '#b3263a', [250, 0.3, 60, 0, 1, 0.3, 10], {});
 z('biozitrone', 'Bio-Zitrone (für die Schale)', 'obst', 'Stk', '#f2d64b', null, {});
@@ -1312,6 +1314,19 @@ const SEED_OWN = [
       'Die Hälfte der Löffelbiskuits kurz in den Kaffee tauchen, in eine Form legen und mit der Hälfte der Creme bestreichen. Mit dem Rest wiederholen.',
       'Abgedeckt mindestens 4 Stunden, am besten über Nacht, kalt stellen.',
       'Vor dem Servieren mit Kakao bestäuben und mit Himbeeren anrichten. Für Kinder eine Portion mit Kakao statt Kaffee tränken.'
+    ]
+  },
+  {
+    id: 'f8', own: 1, vk: 'kokoswuerfel', img: 'fotos/f8.jpg', src: { n: 'lecker.de', u: 'https://www.lecker.de/zitronen-happen-im-kokosmantel-76935.html', foto: 0 },
+    cat: 'suess', t: 'Zitronen-Happen im Kokosmantel', d: 'Saftige Biskuitwürfel mit Zitronenguss und Kokos. Ergibt 16 Stück (1 Portion = 1 Stück).', min: 60, lvl: 'mittel', srv: 16, p: 'ei', kid: 0, prep: 1, sea: ['all'],
+    ing: [['ei', 4], ['zucker', 150], ['staerke', 50], ['gfmehl', 90], ['backpulver', 0.5], ['lemoncurd', 120], ['puderzucker', 100], ['zitrone', 60], ['kokos', 120]],
+    bas: [], fx: {}, al: [],
+    st: [
+      'Den Ofen auf 160 °C Umluft (180 °C Ober-/Unterhitze) vorheizen und eine quadratische Form (24 × 24 cm) mit Backpapier auslegen.',
+      'Eier und Zucker etwa 5 Minuten dickcremig aufschlagen. Speisestärke, Mehl und Backpulver mischen und nur kurz unterrühren.',
+      'Den Teig in die Form füllen und 15–20 Minuten backen, bis sich die Oberfläche trocken anfühlt. Ganz auskühlen lassen.',
+      'Für den Guss Lemon Curd, gesiebten Puderzucker, Zitronensaft und {60 ml} Wasser glatt rühren. Kokosraspel auf einen Teller geben.',
+      'Den Kuchen in 16 Quadrate schneiden. Jedes Stück mit zwei Gabeln in den Guss tauchen, in Kokosraspeln wenden und auf einem Gitter fest werden lassen.'
     ]
   }
 ];
