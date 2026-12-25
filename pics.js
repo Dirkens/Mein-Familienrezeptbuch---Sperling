@@ -197,6 +197,10 @@ ${top ? '' : Array.from({ length: 12 }, () => `<circle cx="${f((rand() - .5) * w
         o += plate(205, 125, 112);
         for (const [x, y] of [[160, 88], [244, 88], [200, 128], [150, 165], [255, 165], [205, 190], [205, 58]]) o += `<circle cx="${x + 2}" cy="${y + 3}" r="25" fill="rgba(0,0,0,.1)"/><circle cx="${x}" cy="${y}" r="25" fill="#ecc98a"/><circle cx="${x}" cy="${y}" r="10" fill="#b3263a"/><circle cx="${x - 3}" cy="${y - 3}" r="3" fill="#fff" opacity=".35"/>` + Array.from({ length: 10 }, () => `<circle cx="${f(x + (rand() - .5) * 42)}" cy="${f(y + (rand() - .5) * 42)}" r="1.4" fill="#fff" opacity=".85"/>`).join('');
         break;
+      case 'tiramisu':
+        o += plate(205, 125, 112) + `<g transform="translate(135 80)"><rect x="4" y="7" width="140" height="90" rx="8" fill="rgba(0,0,0,.12)"/>` + [['#5d3a1a', 0, 16], ['#fbf3e0', 14, 22], ['#c08a4e', 34, 16], ['#fbf3e0', 50, 22], ['#c08a4e', 72, 18]].map(([c, y, h]) => `<rect x="0" y="${y}" width="140" height="${h}" rx="5" fill="${c}"/>`).join('') + `</g>`;
+        for (const [x, y] of [[118, 150], [130, 168], [292, 92]]) o += `<circle cx="${x}" cy="${y}" r="11" fill="#c2255c"/><circle cx="${x - 3}" cy="${y - 3}" r="3" fill="#fff" opacity=".35"/>`;
+        o += fork(355, 120); break;
       case 'cookies':
         o += plate(205, 125, 110);
         for (const [x, y] of [[160, 88], [244, 88], [200, 128], [150, 165], [255, 165], [205, 190], [205, 58]]) o += `<circle cx="${x + 2}" cy="${y + 3}" r="27" fill="rgba(0,0,0,.1)"/><circle cx="${x}" cy="${y}" r="27" fill="#d9a85e"/>` + scatter(['hafer'], x, y, 20, 7, rand) + `<circle cx="${x - 6}" cy="${y - 6}" r="8" fill="#fff" opacity=".1"/>`;

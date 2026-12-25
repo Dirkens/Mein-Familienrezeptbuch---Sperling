@@ -131,6 +131,10 @@ const N0 = [0, 0, 0, 0, 0, 0, 0];
 z('rapsoel', 'Rapsöl', 'gewuerz', 'ml', '#e8c547', [820, 0, 0, 92, 0, 0, 0], B);
 z('olivenoel', 'Olivenöl', 'gewuerz', 'ml', '#a3a83a', [820, 0, 0, 92, 0, 0, 0], B);
 z('rosinen', 'Rosinen (ungeschwefelt)', 'trocken', 'g', '#6b3f2a', [300, 3, 68, 0.6, 5, 2, 50], {});
+z('loeffelbiskuit', 'Löffelbiskuits', 'trocken', 'g', '#e8c98a', [390, 8, 80, 4, 1, 1, 30], { al: ['ei', 'gluten'], tip: 'Zutatenliste prüfen: Manche Sorten enthalten Milch.' });
+z('schlagcreme', 'Pflanzliche Schlagcreme, aufschlagbar', 'pflanz', 'ml', '#fbf7ee', [280, 1, 8, 27, 0.5, 0.2, 10], { alt: 1, al: ['soja'], tip: 'Auf „aufschlagbar“ achten und gut gekühlt verwenden.' });
+z('himbeeren', 'Himbeeren', 'obst', 'g', '#c2255c', [43, 1.3, 5, 0.3, 5, 1, 40], { vc: 1 });
+z('kaffee', 'Kaffee oder Espresso, gemahlen', 'getraenke', 'g', '#3b2314', null, {});
 z('puderzucker', 'Puderzucker', 'trocken', 'g', '#f7f5f0', [400, 0, 100, 0, 0, 0, 1], {});
 z('konfituere', 'Gelee oder Konfitüre (z. B. Johannisbeere)', 'trocken', 'g', '#b3263a', [250, 0.3, 60, 0, 1, 0.3, 10], {});
 z('biozitrone', 'Bio-Zitrone (für die Schale)', 'obst', 'Stk', '#f2d64b', null, {});
@@ -1294,6 +1298,20 @@ const SEED_OWN = [
       'Etwas Margarine bei mäßiger Hitze schmelzen und den Teig etwa 1,5 cm dick einfüllen. Wenn er fest wird, wenden – er darf dabei zerbrechen.',
       'Ist auch die andere Seite fest, mit dem Pfannenwender in Stücke teilen und unter Rühren weiterbraten, bis alles ganz durchgegart ist.',
       'Mit Apfelmus oder Obst servieren.'
+    ]
+  },
+  {
+    id: 'f7', own: 1, vk: 'tiramisu', img: 'fotos/f7.jpg',
+    cat: 'suess', t: 'Tiramisu (milchfrei)', d: 'Klassisch geschichtet, ohne rohe Eier und ohne Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee.', min: 25, lvl: 'leicht', srv: 6, p: 'sonstige', kid: 0, prep: 1, sea: ['all'],
+    ing: [['loeffelbiskuit', 200], ['frischkaese', 300], ['schlagcreme', 250], ['puderzucker', 60], ['kaffee', 20], ['kakao', 10], ['himbeeren', 125]],
+    bas: [], fx: {}, al: [],
+    st: [
+      'Aus dem Kaffee etwa 250 ml starken Kaffee kochen und abkühlen lassen.',
+      'Die gut gekühlte Schlagcreme steif schlagen.',
+      'Frischkäse-Alternative mit dem Puderzucker glatt rühren und die Schlagcreme vorsichtig unterheben.',
+      'Die Hälfte der Löffelbiskuits kurz in den Kaffee tauchen, in eine Form legen und mit der Hälfte der Creme bestreichen. Mit dem Rest wiederholen.',
+      'Abgedeckt mindestens 4 Stunden, am besten über Nacht, kalt stellen.',
+      'Vor dem Servieren mit Kakao bestäuben und mit Himbeeren anrichten. Für Kinder eine Portion mit Kakao statt Kaffee tränken.'
     ]
   }
 ];
