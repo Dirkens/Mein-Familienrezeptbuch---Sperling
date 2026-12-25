@@ -131,7 +131,14 @@ const shortDate = d => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'n
 function weekNo(d) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y) / 864e5 + 1) / 7); }
 
 /* ---------- Bild-Platzhalter ---------- */
+const noImg = new Set(); // mitgelieferte Fotos, die nicht geladen werden konnten
+const photoOf = r => getPhoto(r.id) || (r.img && !noImg.has(r.id) ? r.img : null);
+document.addEventListener('error', e => {
+  const id = e.target.dataset && e.target.dataset.img; if (!id) return;
+  noImg.add(id); if (R[id]) e.target.outerHTML = PICS(R[id], CATS[R[id].cat]);
+}, true);
 function pic(r) {
+  if (!getPhoto(r.id) && photoOf(r)) return `<img src="${esc(r.img)}" data-img="${r.id}" alt="Foto: ${esc(r.t)}">`;
   const ph = getPhoto(r.id);
   if (ph) return `<img src="${ph}" alt="Foto: ${esc(r.t)}">`;
   return PICS(r, CATS[r.cat]);
@@ -549,10 +556,10 @@ function viewDetail(r) {
   return `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.t)}">
   <div class="top"><button class="round" data-act="closeDetail" aria-label="Zurück">${I.back}</button>
   <button class="round" data-act="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="Favorit" style="color:#d6336c">${fav ? I.heartF : I.heart}</button></div>
-  <div class="dwrap"><div class="hero">${pic(r)}<div class="photo-row"><label class="photo-btn" for="camIn">${I.cam}Foto aufnehmen</label><label class="photo-btn" for="photoIn">Aus Galerie</label>${getPhoto(r.id) ? `<button class="photo-btn" data-act="rmPhoto" data-id="${r.id}">Foto löschen</button>` : ''}</div></div>
+  <div class="dwrap"><div class="hero">${pic(r)}<div class="photo-row"><label class="photo-btn" for="camIn">${I.cam}Foto aufnehmen</label><label class="photo-btn" for="photoIn">Aus Galerie</label>${photoOf(r) ? `<button class="photo-btn" data-act="rmPhoto" data-id="${r.id}">Foto löschen</button>` : ''}</div></div>
   <div class="dbody">
     <span class="tag" style="background:${CATS[r.cat].color};color:#fff">${CATS[r.cat].name}</span>${r.own ? ' <span class="tag o">eigenes Rezept</span>' : r.fam ? ' <span class="tag o">Familienrezept</span>' : ''}
-    <h2>${esc(r.t)}</h2><p class="lead">${esc(r.d)}</p>
+    <h2>${esc(r.t)}</h2><p class="lead">${esc(r.d)}</p>${r.src ? `<p class="hint">Quelle${r.img && !getPhoto(r.id) && photoOf(r) ? ' von Rezept und Foto' : ''}: <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.n)}</a></p>` : ''}
     <div class="tags">${tagHtml(r)}</div>
     <div class="facts">
       <div class="fact"><small>Zeit</small><strong>${r.min} Min</strong></div>
@@ -595,7 +602,7 @@ function openForm(r) {
   formId = r ? r.id : null; formPhoto = null;
   const e = r || { cat: CATS[S.f.cat] ? S.f.cat : 'warm', srv: 3, min: 20, lvl: 'leicht', p: 'sonstige', kid: 1, prep: 0, ing: [], st: [], al: [], t: '', d: '' };
   const rows = e.ing.length ? e.ing.map(([id, amt]) => ({ name: ING[id].name, amt, unit: ING[id].unit, sec: ING[id].sec })) : [{}, {}, {}];
-  const ph = r && getPhoto(r.id);
+  const ph = r && photoOf(r);
   $('#layer').insertAdjacentHTML('beforeend', `<div class="fsheet" role="dialog" aria-modal="true" aria-label="Eigenes Rezept">
   <form class="oform" data-act="ownForm" novalidate>
   <div class="fh"><button type="button" class="round" data-act="closeForm" aria-label="Abbrechen">${I.close}</button><h2>${r ? 'Rezept bearbeiten' : 'Eigenes Rezept'}</h2><button class="btn" type="submit">Speichern</button></div>
@@ -657,6 +664,7 @@ function saveForm() {
     ing, bas: [], st, fx, al: [...document.querySelectorAll('.fAl:checked')].map(x => x.value), created: formId ? (R[formId].created || Date.now()) : Date.now()
   };
   if (r.cat === 'kita') r.y = '1 Vesperbox';
+  for (const k of ['img', 'src']) if (formId && R[formId] && R[formId][k]) r[k] = R[formId][k];
   if (formId && R[formId] && R[formId].vk && R[formId].cat === r.cat) r.vk = R[formId].vk;
   if (formId && R[formId] && R[formId].cat !== r.cat) {
     // Kategorie geändert: aus beiden Wochen nehmen, damit warm/kalt/Kita stimmen
@@ -835,7 +843,8 @@ document.addEventListener('click', async e => {
     case 'staple': return;
     case 'ckCustom': { const c = S.custom[+el.dataset.i]; c.done = !c.done; save(); render(); break; }
     case 'rmCustom': S.custom.splice(+el.dataset.i, 1); save(); render(); break;
-    case 'rmPhoto': try { localStorage.removeItem('familienrezeptbuch.foto.' + id); } catch (err) { } toast('Foto gelöscht'); render(); break;
+    case 'rmPhoto': if (!getPhoto(id) && R[id].img) { delete R[id].img; const o = S.own.find(x => x.id === id); if (o) delete o.img; save(); }
+      try { localStorage.removeItem('familienrezeptbuch.foto.' + id); } catch (err) { } toast('Foto gelöscht'); render(); break;
     case 'pon': {
       const t = ponText(buildList());
       if (!t) { toast('Die Liste ist leer – alles erledigt.'); break; }

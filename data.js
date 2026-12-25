@@ -130,6 +130,7 @@ const B = { basic: 1 };
 const N0 = [0, 0, 0, 0, 0, 0, 0];
 z('rapsoel', 'Rapsöl', 'gewuerz', 'ml', '#e8c547', [820, 0, 0, 92, 0, 0, 0], B);
 z('olivenoel', 'Olivenöl', 'gewuerz', 'ml', '#a3a83a', [820, 0, 0, 92, 0, 0, 0], B);
+z('rosinen', 'Rosinen (ungeschwefelt)', 'trocken', 'g', '#6b3f2a', [300, 3, 68, 0.6, 5, 2, 50], {});
 z('puderzucker', 'Puderzucker', 'trocken', 'g', '#f7f5f0', [400, 0, 100, 0, 0, 0, 1], {});
 z('konfituere', 'Gelee oder Konfitüre (z. B. Johannisbeere)', 'trocken', 'g', '#b3263a', [250, 0.3, 60, 0, 1, 0.3, 10], {});
 z('biozitrone', 'Bio-Zitrone (für die Schale)', 'obst', 'Stk', '#f2d64b', null, {});
@@ -1254,6 +1255,45 @@ const SEED_OWN = [
       'Gelee oder Konfitüre glatt rühren und mit einem kleinen Löffel oder Spritzbeutel in die Mulden füllen.',
       'Etwa 25 Minuten backen. Ab 10–15 Minuten beobachten: Die Engelsaugen dürfen nicht zu braun werden.',
       'Auskühlen lassen und mit dem restlichen Puderzucker bestäuben.'
+    ]
+  },
+  /* Aus dem Netz übernommen: Quelle in src, Schritte in eigenen Worten.
+     img: Foto liegt nur in der privaten App, nicht im öffentlichen Repository (siehe .gitignore). */
+  {
+    id: 'f4', own: 1, vk: 'pancakes', img: 'fotos/f4.jpg', src: { n: 'lieblingszwei.de (LisaB)', u: 'https://www.lieblingszwei.de/schnelle-bananen-pfannkuchen/' },
+    cat: 'suess', t: 'Schnelle Bananen-Pfannkuchen', d: 'Nur 3 Zutaten und kein Zucker – die reife Banane süßt allein.', min: 10, lvl: 'leicht', srv: 1, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    ing: [['banane', 120], ['ei', 1], ['weizenmehl', 20]],
+    bas: [], fx: {}, al: [],
+    st: [
+      'Die reife Banane mit einer Gabel fein zerdrücken und das Ei unterrühren.',
+      'Das Mehl dazugeben und zu einem glatten Teig verrühren.',
+      'Pro Pfannkuchen 2 EL Teig in eine beschichtete Pfanne geben und bei mittlerer Hitze von beiden Seiten backen, bis sie leicht braun und innen durch sind.'
+    ]
+  },
+  {
+    id: 'f5', own: 1, vk: 'pancakes', img: 'fotos/f5.jpg', src: { n: 'familienkost.de (Jenny Böhme)', u: 'https://www.familienkost.de/rezept_pfannkuchen-grundrezept.html' },
+    cat: 'suess', t: 'Pfannkuchen (Grundrezept)', d: 'Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Milch ist durch Sojadrink ersetzt.', min: 15, lvl: 'leicht', srv: 4, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    ing: [['ei', 4], ['zucker', 40], ['sojadrink', 500], ['salz', 1], ['weizenmehl', 250], ['backpulver', 0.5], ['rapsoel', 20]],
+    bas: [], fx: {}, al: [],
+    st: [
+      'Eier und Zucker schaumig schlagen, dann den Sojadrink einrühren. Für Kleinkinder den Zucker weglassen.',
+      'Salz, Mehl und Backpulver zugeben und zu einem glatten Teig verrühren. Wenn Zeit ist, 30 Minuten quellen lassen.',
+      'Etwas Öl in der Pfanne erhitzen, eine Kelle Teig hineingeben und durch Schwenken verteilen.',
+      'Stocken lassen, wenden und die zweite Seite bei mittlerer Hitze goldbraun backen. Mit dem restlichen Teig wiederholen.'
+    ]
+  },
+  {
+    id: 'f6', own: 1, vk: 'pancakes', img: 'fotos/f6.jpg', src: { n: 'babyled-weaning.de (Hanna Bose)', u: 'https://babyled-weaning.de/rezepte/kaiserschmarrn/' },
+    cat: 'suess', t: 'Kaiserschmarrn', d: 'Luftig und ohne zugesetzten Zucker, mit Haferdrink und Margarine. Dazu Apfelmus.', min: 20, lvl: 'leicht', srv: 2, p: 'ei', kid: 1, prep: 0, sea: ['all'],
+    ing: [['ei', 4], ['weizenmehl', 120], ['haferdrink', 250], ['margarine', 50], ['rosinen', 30], ['apfelmus', 355]],
+    bas: [], fx: {}, al: [],
+    st: [
+      'Eier trennen.',
+      'Eigelb, Mehl und Haferdrink glatt rühren, dann die Rosinen untermischen. Für Kleinkinder die Rosinen klein hacken oder weglassen.',
+      'Eiweiß steif schlagen und zum Schluss vorsichtig unterheben.',
+      'Etwas Margarine bei mäßiger Hitze schmelzen und den Teig etwa 1,5 cm dick einfüllen. Wenn er fest wird, wenden – er darf dabei zerbrechen.',
+      'Ist auch die andere Seite fest, mit dem Pfannenwender in Stücke teilen und unter Rühren weiterbraten, bis alles ganz durchgegart ist.',
+      'Mit Apfelmus oder Obst servieren.'
     ]
   }
 ];

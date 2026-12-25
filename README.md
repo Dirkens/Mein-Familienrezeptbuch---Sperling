@@ -11,4 +11,7 @@ Starten: `index.html` über einen beliebigen Webserver ausliefern, z. B. `python
 - `pics.js` – gezeichnete Illustrationen der Gerichte (SVG)
 - `style.css` – Design (hell/dunkel)
 
+Rezepte aus dem Netz nennen ihre Quelle. Deren Fotos (`fotos/`) sind urheberrechtlich geschützt und liegen
+nicht im Repository; ohne sie zeigt die App die gezeichnete Illustration.
+
 Nährwerte werden aus den Zutaten grob berechnet und sind Schätzwerte.
