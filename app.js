@@ -112,7 +112,7 @@ function approx(ing, amt, up) {
 }
 const stepText = (s, f) => s.replace(/\{(\d+) ml\}/g, (m, v) => fmtAmt(v * f, 'ml'));
 function allergens(r) { const s = new Set(r.al || []); for (const [id] of [...r.ing, ...r.bas]) (ING[id].al || []).forEach(a => s.add(a)); return [...s]; }
-const isVegan = r => !r.ing.some(([id]) => id === 'ei') && !(r.al || []).includes('ei');
+const isVegan = r => !allergens(r).includes('ei');
 function nutrition(r) {
   const t = [0, 0, 0, 0, 0, 0, 0];
   for (const [id, amt] of [...r.ing, ...r.bas]) {
