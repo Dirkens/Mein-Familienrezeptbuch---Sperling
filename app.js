@@ -42,7 +42,7 @@ const I = {
 /* ---------- Speicher ---------- */
 const DEF = {
   ver: 3, favs: [], plan: null, portions: 3, kitaOn: true, kitaPortions: 1, preferFav: true,
-  checked: {}, pantry: {}, extras: [], own: [], staplesOn: true, staples: {}, custom: [],
+  checked: {}, pantry: {}, extras: [], own: [], staplesOn: true, staples: {}, custom: [], prod: {},
   hidden: [], noTofu: 1, tofuAlt: {}, kitaNoTofu: true,
   f: { cat: 'alle', time: 0, vegan: false, kid: false, prep: false, no: [] }
 };
@@ -74,6 +74,9 @@ S.hidden = (S.hidden || []).filter(id => R[id] && !R[id].own);
 S.hidden.forEach(id => { const i = RECIPES.findIndex(r => r.id === id); if (i >= 0) RECIPES.splice(i, 1); });
 S.favs = S.favs.filter(id => RECIPES.some(r => r.id === id));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* kein Speicher verfügbar */ } };
+S.custom.forEach((c, i) => { if (!c.cid) c.cid = 'c' + Date.now().toString(36) + i; if (!SECTIONS.some(([k]) => k === c.sec)) c.sec = 'sonst'; });
+const PROD = 'familienrezeptbuch.produkt.';
+const prodPhoto = k => { try { return localStorage.getItem(PROD + k); } catch (e) { return null; } };
 const getPhoto = id => { try { return localStorage.getItem('familienrezeptbuch.foto.' + id); } catch (e) { return null; } };
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -326,22 +329,25 @@ function weekLabel() {
 }
 const CK = () => P().checked || (P().checked = {});
 const openItems = items => items.filter(e => !S.pantry[e.id] && !CK()[e.id]);
+/* Zusatzangaben als Klammer für Text-Listen, z. B. " (Marke X, Drogerie)" */
+const prodText = d => { const t = d ? [d.brand, d.shop, d.note].filter(Boolean).join(', ') : ''; return t ? ` (${t})` : ''; };
 function ponText(items) {
   const lines = [];
-  for (const [sec] of SECTIONS) for (const e of openItems(items).filter(e => ING[e.id].sec === sec)) { const l = itemLine(e); lines.push(`${ING[e.id].name}${l.a ? ' ' + l.a : ''}`); }
-  S.custom.filter(c => !c.done).forEach(c => lines.push(c.name));
+  for (const [sec] of SECTIONS) {
+    for (const e of openItems(items).filter(e => ING[e.id].sec === sec)) { const l = itemLine(e); lines.push(`${ING[e.id].name}${l.a ? ' ' + l.a : ''}${prodText(S.prod[e.id])}`); }
+    S.custom.filter(c => !c.done && c.sec === sec).forEach(c => lines.push(`${c.name}${c.qty ? ' ' + c.qty : ''}${prodText(c)}`));
+  }
   return lines.join('\n');
 }
 function listText(items) {
   let out = `Wocheneinkaufsliste ${weekLabel()}\n(vegetarisch & milchfrei)\n`;
   for (const [sec, name] of SECTIONS) {
-    const its = items.filter(e => ING[e.id].sec === sec && !S.pantry[e.id] && !CK()[e.id]);
-    if (!its.length) continue;
+    const its = items.filter(e => ING[e.id].sec === sec && !S.pantry[e.id] && !CK()[e.id]), cu = S.custom.filter(c => !c.done && c.sec === sec);
+    if (!its.length && !cu.length) continue;
     out += `\n${name}\n`;
-    for (const e of its) { const l = itemLine(e); out += `- ${l.a ? l.a + ' ' : ''}${ING[e.id].name}${l.ap ? ' (' + l.ap + ')' : ''}\n`; }
+    for (const e of its) { const l = itemLine(e); out += `- ${l.a ? l.a + ' ' : ''}${ING[e.id].name}${l.ap ? ' (' + l.ap + ')' : ''}${prodText(S.prod[e.id])}\n`; }
+    for (const c of cu) out += `- ${c.qty ? c.qty + ' ' : ''}${c.name}${prodText(c)}\n`;
   }
-  const cu = S.custom.filter(c => !c.done);
-  if (cu.length) out += `\nSonstiges\n` + cu.map(c => `- ${c.name}\n`).join('');
   return out;
 }
 async function copyText(t) {
@@ -471,17 +477,17 @@ function viewList() {
   const done = vis.filter(e => CK()[e.id]).length + S.custom.filter(c => c.done).length, total = vis.length + S.custom.length;
   const secs = SECTIONS.map(([sec, name]) => {
     const its = vis.filter(e => ING[e.id].sec === sec).sort((a, b) => ING[a.id].name.localeCompare(ING[b.id].name, 'de'));
-    if (sec === 'sonst') return customHtml();
-    if (!its.length) return '';
-    return `<section class="sect"><h3>${name} <span>${its.length}</span></h3><ul class="items">${its.map(e => {
+    const own = S.custom.map((c, i) => c.sec === sec ? customLi(c, i) : '').join(''), n = its.length + S.custom.filter(c => c.sec === sec).length;
+    if (!n) return '';
+    return `<section class="sect"><h3>${name} <span>${n}</span></h3><ul class="items">${its.map(e => {
       const g = ING[e.id], l = itemLine(e), ck = !!CK()[e.id];
       return `<li class="item ${ck ? 'done' : ''}">
         <button class="ck" data-act="check" data-id="${e.id}" aria-pressed="${ck}" aria-label="${esc(g.name)} abhaken"><i>${ck ? I.check : ''}</i></button>
         <div class="tx" data-act="check" data-id="${e.id}"><span class="am">${l.a}</span><span class="nm">${esc(g.name)}</span>${l.ap ? ` <span class="fr">(${l.ap})</span>` : ''}
         <div class="fr">für: ${(f => f.length > 2 ? f.slice(0, 2).map(esc).join(', ') + ' + ' + (f.length - 2) + ' weitere' : f.map(esc).join(', '))([...e.from])}</div>
-        ${g.alt ? `<span class="tp">${ALT_HINT}${g.tip ? ' – ' + esc(g.tip) : ''}</span>` : g.tip ? `<span class="tp">${esc(g.tip)}</span>` : ''}</div>
-        <button class="home" data-act="pantry" data-id="${e.id}" title="Habe ich schon zu Hause">${I.home}zu Hause</button></li>`;
-    }).join('')}</ul></section>`;
+        ${g.alt ? `<span class="tp">${ALT_HINT}${g.tip ? ' – ' + esc(g.tip) : ''}</span>` : g.tip ? `<span class="tp">${esc(g.tip)}</span>` : ''}${prodHtml(S.prod[e.id])}</div>
+        <div class="acts">${thumb(e.id, g.name)}<button class="home" data-act="editProd" data-id="${e.id}" aria-label="${esc(g.name)}: Foto und Details">${I.edit}</button><button class="home" data-act="pantry" data-id="${e.id}" title="Habe ich schon zu Hause" aria-label="${esc(g.name)}: habe ich schon zu Hause">${I.home}</button></div></li>`;
+    }).join('')}${own}</ul></section>`;
   }).join('');
   const extras = ex.length ? `<div class="extras">${ex.map((x, i) => R[x.id] ? `<span class="xchip">Extra: ${esc(R[x.id].t)} (${x.srv} Port.)<button data-act="rmExtra" data-i="${i}" aria-label="Entfernen">×</button></span>` : '').join('')}</div>` : '';
   return `<div class="vh"><div><h2>Wocheneinkaufsliste</h2><p class="sub">${weekLabel()} · alles für die Woche: ${pl.days.length} Abendessen (${S.portions} Portionen)${S.kitaOn ? `, ${S.kitaPortions * 5} Vesperboxen` : ''}${S.staplesOn ? ', Grundbedarf' : ''}${ex.length ? `, ${ex.length} Extras` : ''}</p></div></div>
@@ -499,18 +505,76 @@ function viewList() {
   ${S.staplesOn ? `<details class="pantry" style="margin-bottom:14px"><summary>Grundbedarf pro Woche anpassen</summary><p class="hint">Was ihr jede Woche unabhängig von den Rezepten braucht. Häkchen entfernen, wenn ihr etwas nicht wollt.</p><div class="stl">${STAPLES.map(([id, amt, why]) => `<label><input type="checkbox" data-act="staple" data-id="${id}" ${S.staples[id] !== false ? 'checked' : ''}> <b>${fmtAmt(amt, ING[id].unit, true)} ${esc(ING[id].name)}</b> <span class="hint">– ${esc(why)}</span></label>`).join('')}</div></details>` : ''}
   ${extras}
   <form class="addf" data-act="addForm"><input id="addIn" placeholder="Eigenen Artikel hinzufügen, z. B. Spülmittel" aria-label="Eigener Artikel" maxlength="80"><button class="btn sm" type="submit">Hinzufügen</button></form>
+  <div class="actions addmore"><button class="btn sec sm" data-act="newItem">${I.cam}Mit Foto und Details</button>${S.custom.some(c => c.done) ? `<button class="btn sec sm" data-act="rmDone">Abgehakte eigene Artikel löschen</button>` : ''}</div>
+  <p class="legend">${I.edit} Foto und Details <span></span>${I.home} schon zu Hause</p>
   <div class="hint">${done} von ${total} erledigt</div>
   <div class="prog"><i style="width:${total ? done / total * 100 : 0}%"></i></div>
   ${secs || `<div class="empty">${I.cart}<p>Alles erledigt oder zu Hause!</p></div>`}
   ${home.length ? `<details class="pantry"><summary>Habe ich schon zu Hause (${home.length}) – ausgeblendet</summary><p class="hint">Antippen, um wieder in die Liste aufzunehmen.</p><ul>${home.map(e => `<li><button data-act="pantry" data-id="${e.id}">${esc(ING[e.id].name)}</button></li>`).join('')}</ul></details>` : ''}`;
 }
 
-function customHtml() {
-  if (!S.custom.length) return '';
-  return `<section class="sect"><h3>Sonstiges <span>${S.custom.length}</span></h3><ul class="items">${S.custom.map((c, i) => `<li class="item ${c.done ? 'done' : ''}">
+const euro = v => v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+function prodHtml(d) {
+  if (!d) return '';
+  const chips = [d.prio && 'wichtig', d.brand, d.shop, d.price > 0 && euro(d.price)].filter(Boolean);
+  return (chips.length ? `<div class="pchips">${chips.map((c, i) => `<span class="${d.prio && !i ? 'prio' : ''}">${esc(c)}</span>`).join('')}</div>` : '') + (d.note ? `<div class="pnote">${esc(d.note)}</div>` : '');
+}
+function thumb(k, name) {
+  const ph = prodPhoto(k);
+  return ph ? `<button class="thumb" data-act="showProd" data-id="${k}" data-n="${esc(name)}" aria-label="Foto von ${esc(name)} ansehen"><img src="${ph}" alt=""></button>` : '';
+}
+function customLi(c, i) {
+  return `<li class="item ${c.done ? 'done' : ''}">
     <button class="ck" data-act="ckCustom" data-i="${i}" aria-pressed="${!!c.done}" aria-label="${esc(c.name)} abhaken"><i>${c.done ? I.check : ''}</i></button>
-    <div class="tx" data-act="ckCustom" data-i="${i}"><span class="nm">${esc(c.name)}</span><div class="fr">eigener Artikel</div></div>
-    <button class="home" data-act="rmCustom" data-i="${i}" aria-label="${esc(c.name)} entfernen">${I.close}löschen</button></li>`).join('')}</ul></section>`;
+    <div class="tx" data-act="ckCustom" data-i="${i}">${c.qty ? `<span class="am">${esc(c.qty)}</span>` : ''}<span class="nm">${esc(c.name)}</span><div class="fr">eigener Artikel</div>${prodHtml(c)}</div>
+    <div class="acts">${thumb(c.cid, c.name)}<button class="home" data-act="editCustom" data-i="${i}" aria-label="${esc(c.name)}: Foto und Details">${I.edit}</button><button class="home" data-act="rmCustom" data-i="${i}" aria-label="${esc(c.name)} löschen">${I.close}</button></div></li>`;
+}
+/* ---------- Artikel-Formular: eigene Artikel und Produktangaben zu Rezept-Zutaten ---------- */
+let itemKey = null, itemOwn = true;
+function openItem(key, d, own, name) {
+  itemKey = key; itemOwn = own; formPhoto = null;
+  const ph = key && prodPhoto(key);
+  $('#layer').insertAdjacentHTML('beforeend', `<div class="fsheet" role="dialog" aria-modal="true" aria-label="Artikel">
+  <form class="oform" data-act="itemForm" novalidate>
+  <div class="fh"><button type="button" class="round" data-act="closeForm" aria-label="Abbrechen">${I.close}</button><h2>${own ? (key ? 'Artikel bearbeiten' : 'Eigener Artikel') : esc(name)}</h2><button class="btn" type="submit">Speichern</button></div>
+  <div class="fphoto item-ph" id="fphoto">${ph ? `<img src="${ph}" alt="">` : `<span>${I.cam}Noch kein Produktfoto</span>`}</div>
+  <div class="actions"><label class="btn sec sm" for="fCam">${I.cam}Foto aufnehmen</label><label class="btn sec sm" for="fGal">Aus Galerie</label><button type="button" class="btn sec sm ${ph ? '' : 'hidden'}" id="iRm" data-act="rmItemPhoto">Foto entfernen</button></div>
+  <input type="file" id="fCam" accept="image/*" capture="environment" class="hidden"><input type="file" id="fGal" accept="image/*" class="hidden">
+  ${own ? `<label class="fl">Artikel *<input id="iN" maxlength="80" value="${esc(d.name || '')}" placeholder="z. B. Spülmittel"></label>
+  <div class="fgrid"><label class="fl">Menge<input id="iQ" maxlength="30" value="${esc(d.qty || '')}" placeholder="z. B. 2 Flaschen"></label>
+  <label class="fl">Supermarkt-Bereich<select id="iS">${SECTIONS.map(([k, n]) => `<option value="${k}" ${k === (d.sec || 'sonst') ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>` : '<p class="hint" style="margin-top:12px">Foto und Angaben bleiben gespeichert und erscheinen jedes Mal, wenn diese Zutat auf der Liste steht.</p>'}
+  <div class="fgrid"><label class="fl">Marke oder Sorte<input id="iB" maxlength="60" value="${esc(d.brand || '')}" placeholder="z. B. sensitiv"></label>
+  <label class="fl">Laden<input id="iL" maxlength="40" value="${esc(d.shop || '')}" placeholder="z. B. Drogerie"></label>
+  <label class="fl">Preis (€)<input id="iP" inputmode="decimal" maxlength="9" value="${d.price > 0 ? String(d.price).replace('.', ',') : ''}" placeholder="z. B. 1,95"></label></div>
+  <label class="fl">Notiz<input id="iO" maxlength="200" value="${esc(d.note || '')}" placeholder="z. B. ohne Duftstoffe, blaue Packung"></label>
+  <label class="tchk" style="min-height:44px"><input type="checkbox" id="iW" ${d.prio ? 'checked' : ''}> Wichtig – nicht vergessen</label>
+  <p class="ferr" id="fErr" role="alert"></p>
+  <div class="actions"><button class="btn" type="submit">Artikel speichern</button><button type="button" class="btn sec" data-act="closeForm">Abbrechen</button></div>
+  </form></div>`);
+  if (own && !key) $('#iN').focus();
+}
+function saveItem() {
+  const val = id => $(id).value.trim(), err = m => { $('#fErr').textContent = m; $('#fErr').scrollIntoView({ block: 'center' }); };
+  if (itemOwn && !val('#iN')) return err('Bitte einen Namen für den Artikel eingeben.');
+  const pt = val('#iP').replace(/[€\s]/g, '').replace(',', '.'), price = pt ? Number(pt) : 0;
+  if (!(price >= 0 && price < 1e5)) return err('Bitte den Preis als Zahl eingeben, z. B. 1,95.');
+  const d = { brand: val('#iB'), shop: val('#iL'), price: Math.round(price * 100) / 100, note: val('#iO'), prio: $('#iW').checked ? 1 : 0 };
+  let key = itemKey;
+  if (itemOwn) {
+    Object.assign(d, { name: val('#iN'), qty: val('#iQ'), sec: $('#iS').value });
+    const c = S.custom.find(c => c.cid === key);
+    if (c) Object.assign(c, d); else { key = newCid(); S.custom.push({ cid: key, done: false, ...d }); }
+  } else if (d.brand || d.shop || d.price || d.note || d.prio) S.prod[key] = d; else delete S.prod[key];
+  save();
+  let msg = 'Artikel gespeichert';
+  try { if (formPhoto) localStorage.setItem(PROD + key, formPhoto); else if (formPhoto === '') localStorage.removeItem(PROD + key); }
+  catch (e) { msg = 'Artikel gespeichert, aber das Foto passt nicht mehr in den Speicher.'; }
+  closeForm(); render(); toast(msg);
+}
+const newCid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+function removeCustom(list) {
+  list.forEach(c => { try { localStorage.removeItem(PROD + c.cid); } catch (e) { } });
+  S.custom = S.custom.filter(c => !list.includes(c)); save(); render();
 }
 function viewFavs() {
   const list = S.favs.map(id => R[id]).filter(Boolean);
@@ -693,10 +757,10 @@ function deleteOwn(id) {
   if (detail === id) { detail = null; location.hash = lastView || 'rezepte'; }
   render();
 }
-function compress(file, cb) {
+function compress(file, cb, max = 800) {
   const img = new Image(), url = URL.createObjectURL(file);
   img.onload = () => {
-    const w = Math.min(800, img.width), h = Math.round(img.height * w / img.width);
+    const k = Math.min(1, max / img.width, max * 1.5 / img.height), w = Math.round(img.width * k), h = Math.round(img.height * k);
     const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
     URL.revokeObjectURL(url); cb(c.toDataURL('image/jpeg', 0.72));
   };
@@ -842,7 +906,13 @@ document.addEventListener('click', async e => {
     case 'tofuAlt': S.tofuAlt[id] = +el.dataset.i; save(); render(); break;
     case 'staple': return;
     case 'ckCustom': { const c = S.custom[+el.dataset.i]; c.done = !c.done; save(); render(); break; }
-    case 'rmCustom': S.custom.splice(+el.dataset.i, 1); save(); render(); break;
+    case 'rmCustom': { const c = S.custom[+el.dataset.i]; removeCustom([c]); toast(`„${c.name}“ gelöscht`); break; }
+    case 'rmDone': removeCustom(S.custom.filter(c => c.done)); toast('Abgehakte eigene Artikel gelöscht'); break;
+    case 'newItem': { const n = $('#addIn').value.trim(), c = catByName(n); openItem(null, { name: n, sec: c ? c.sec : 'sonst' }, true); break; }
+    case 'editCustom': { const c = S.custom[+el.dataset.i]; openItem(c.cid, c, true); break; }
+    case 'editProd': openItem(id, S.prod[id] || {}, false, ING[id].name); break;
+    case 'rmItemPhoto': formPhoto = ''; $('#fphoto').innerHTML = `<span>${I.cam}Noch kein Produktfoto</span>`; el.classList.add('hidden'); break;
+    case 'showProd': modal(`<h3>${esc(el.dataset.n)}</h3><img class="bigph" src="${prodPhoto(id)}" alt="Produktfoto: ${esc(el.dataset.n)}"><div class="actions"><button class="btn" data-act="closeModal">Schließen</button></div>`); break;
     case 'rmPhoto': if (!getPhoto(id) && R[id].img) { delete R[id].img; const o = S.own.find(x => x.id === id); if (o) delete o.img; save(); }
       try { localStorage.removeItem('familienrezeptbuch.foto.' + id); } catch (err) { } toast('Foto gelöscht'); render(); break;
     case 'pon': {
@@ -895,7 +965,7 @@ function onPhoto(e) {
 document.addEventListener('change', e => {
   if (e.target.id !== 'fCam' && e.target.id !== 'fGal') return;
   const file = e.target.files[0]; if (!file) return;
-  compress(file, data => { formPhoto = data; $('#fphoto').innerHTML = `<img src="${data}" alt="">`; });
+  compress(file, data => { formPhoto = data; $('#fphoto').innerHTML = `<img src="${data}" alt="">`; if ($('#iRm')) $('#iRm').classList.remove('hidden'); e.target.value = ''; }, $('#iRm') ? 500 : 800);
 });
 document.addEventListener('input', e => {
   if (!e.target.classList.contains('in-n')) return;
@@ -907,11 +977,13 @@ document.addEventListener('input', e => {
 $('#photoIn').addEventListener('change', onPhoto);
 $('#camIn').addEventListener('change', onPhoto);
 document.addEventListener('submit', e => {
+  if (e.target.dataset.act === 'itemForm') { e.preventDefault(); saveItem(); return; }
   if (e.target.dataset.act === 'ownForm') { e.preventDefault(); saveForm(); return; }
   if (e.target.dataset.act !== 'addForm') return;
   e.preventDefault();
   const v = $('#addIn').value.trim(); if (!v) return;
-  S.custom.push({ name: v.slice(0, 80), done: false }); save(); render();
+  const kc = catByName(v);
+  S.custom.push({ cid: newCid(), name: v.slice(0, 80), sec: kc ? kc.sec : 'sonst', done: false }); save(); render();
   const inp = $('#addIn'); if (inp) inp.focus();
 });
 window.addEventListener('hashchange', route);
