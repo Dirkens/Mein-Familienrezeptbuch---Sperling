@@ -130,6 +130,9 @@ const B = { basic: 1 };
 const N0 = [0, 0, 0, 0, 0, 0, 0];
 z('rapsoel', 'Rapsöl', 'gewuerz', 'ml', '#e8c547', [820, 0, 0, 92, 0, 0, 0], B);
 z('olivenoel', 'Olivenöl', 'gewuerz', 'ml', '#a3a83a', [820, 0, 0, 92, 0, 0, 0], B);
+z('puderzucker', 'Puderzucker', 'trocken', 'g', '#f7f5f0', [400, 0, 100, 0, 0, 0, 1], {});
+z('konfituere', 'Gelee oder Konfitüre (z. B. Johannisbeere)', 'trocken', 'g', '#b3263a', [250, 0.3, 60, 0, 1, 0.3, 10], {});
+z('biozitrone', 'Bio-Zitrone (für die Schale)', 'obst', 'Stk', '#f2d64b', null, {});
 z('zucker', 'Zucker', 'gewuerz', 'g', '#f4f1ea', [400, 0, 100, 0, 0, 0, 1], B);
 z('salz', 'Salz (jodiert)', 'gewuerz', 'Prise', '#ddd', N0, B);
 z('pfeffer', 'Pfeffer', 'gewuerz', 'Prise', '#555', N0, B);
@@ -1238,6 +1241,19 @@ const SEED_OWN = [
       'Eigelb fein zerdrücken. Öl, Salz, Zucker, Senf, 2–3 EL Wasser (bei 30 Eiern), Essig und die fein geriebene Zwiebel unterrühren.',
       'Mit einem Schuss Soja-Cuisine statt Kondensmilch cremig rühren und abschmecken.',
       'Die Creme in die Eiweißhälften füllen oder spritzen und 3–4× Pfeffer darüberstreuen.'
+    ]
+  },
+  {
+    id: 'f3', own: 1, vk: 'angeleyes', cat: 'suess', t: 'Engelsaugen', d: 'Familienrezept: zarte Plätzchen mit Gelee-Füllung. Butter ist durch pflanzliche Margarine ersetzt. Ergibt etwa 30 Stück.', min: 75, lvl: 'mittel', srv: 10, p: 'sonstige', kid: 1, prep: 1, sea: ['winter'],
+    ing: [['margarine', 150], ['puderzucker', 80], ['ei', 2], ['salz', 1], ['biozitrone', 1], ['weizenmehl', 240], ['konfituere', 100]],
+    bas: [], fx: {}, al: [],
+    st: [
+      'Margarine, 70 g Puderzucker, die 2 Eigelb (das Eiweiß wird nicht gebraucht), Salz, abgeriebene Zitronenschale und Mehl mit den Knethaken zu einem glatten Teig verkneten. Mindestens ½ Stunde (besser 1–2 Stunden) kalt stellen.',
+      'Ein Backblech mit Backpapier auslegen. Den Backofen auf 180 °C Umluft (200 °C Ober-/Unterhitze) vorheizen.',
+      'Aus dem Teig kleine Kugeln formen und aufs Blech setzen. Mit einem in Mehl getauchten Kochlöffelstiel Mulden hineindrücken – nicht durchbohren.',
+      'Gelee oder Konfitüre glatt rühren und mit einem kleinen Löffel oder Spritzbeutel in die Mulden füllen.',
+      'Etwa 25 Minuten backen. Ab 10–15 Minuten beobachten: Die Engelsaugen dürfen nicht zu braun werden.',
+      'Auskühlen lassen und mit dem restlichen Puderzucker bestäuben.'
     ]
   }
 ];

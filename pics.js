@@ -193,6 +193,10 @@ ${top ? '' : Array.from({ length: 12 }, () => `<circle cx="${f((rand() - .5) * w
         o += plate(205, 125, 108);
         for (let i = 0; i < 6; i++) { const a = i * 60, x = 205, y = 125; o += `<g transform="rotate(${a + 4} ${x} ${y})"><path d="M${x + 8} ${y}l78 -44a90 90 0 0 1 0 88z" fill="#e3b56a" stroke="#c48d3e" stroke-width="3"/><path d="M${x + 22} ${y}l58 -30v60z" fill="#b8572e" opacity=".55"/></g>`; }
         o += scatter(it, 205, 125, 60, 2, rand, 1, .7) + `<circle cx="205" cy="125" r="18" fill="#8bc34a" opacity=".8"/>`; break;
+      case 'angeleyes':
+        o += plate(205, 125, 112);
+        for (const [x, y] of [[160, 88], [244, 88], [200, 128], [150, 165], [255, 165], [205, 190], [205, 58]]) o += `<circle cx="${x + 2}" cy="${y + 3}" r="25" fill="rgba(0,0,0,.1)"/><circle cx="${x}" cy="${y}" r="25" fill="#ecc98a"/><circle cx="${x}" cy="${y}" r="10" fill="#b3263a"/><circle cx="${x - 3}" cy="${y - 3}" r="3" fill="#fff" opacity=".35"/>` + Array.from({ length: 10 }, () => `<circle cx="${f(x + (rand() - .5) * 42)}" cy="${f(y + (rand() - .5) * 42)}" r="1.4" fill="#fff" opacity=".85"/>`).join('');
+        break;
       case 'cookies':
         o += plate(205, 125, 110);
         for (const [x, y] of [[160, 88], [244, 88], [200, 128], [150, 165], [255, 165], [205, 190], [205, 58]]) o += `<circle cx="${x + 2}" cy="${y + 3}" r="27" fill="rgba(0,0,0,.1)"/><circle cx="${x}" cy="${y}" r="27" fill="#d9a85e"/>` + scatter(['hafer'], x, y, 20, 7, rand) + `<circle cx="${x - 6}" cy="${y - 6}" r="8" fill="#fff" opacity=".1"/>`;
