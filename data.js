@@ -112,7 +112,7 @@ z('champignons', 'Champignons', 'obst', 'g', '#e2d3bc', [22, 3, 0.6, 0.3, 2, 0.4
 z('kuerbis', 'Hokkaido-Kürbis', 'obst', 'g', '#ef8a2a', [40, 1.1, 8, 0.2, 2, 0.8, 22], { vc: 1, ap: [800, 'Stk'] });
 z('radieschen', 'Radieschen', 'obst', 'g', '#d6336c', [16, 0.7, 2, 0.1, 1.6, 0.3, 25], { vc: 1, ap: [150, 'Bund'] });
 z('rotebete', 'Rote Bete, gekocht (vakuumverpackt)', 'kuehl', 'g', '#8e1f4a', [40, 1.5, 8, 0.1, 2.5, 0.8, 20], { ap: [500, 'Packung'] });
-z('frischkaese', 'Pflanzliche Frischkäse-Alternative', 'pflanz', 'g', '#f7f2e6', [230, 3, 6, 21, 1, 0.5, 10], { alt: 1, ap: [150, 'Becher'], tip: 'Natur-Variante wählen; alternativ passt Hummus.' });
+z('frischkaese', 'Pflanzliche Frischkäse-Alternative', 'pflanz', 'g', '#f7f2e6', [230, 3, 6, 21, 1, 0.5, 10], { alt: 1, ap: [150, 'Becher'], tip: 'Natur-Variante wählen. In herzhaften Gerichten passt auch Hummus.' });
 z('burgerbun', 'Vollkorn-Burgerbrötchen', 'brot', 'Stk', '#c98a45', [190, 7, 33, 3, 5, 1.6, 50], { al: ['gluten'], tip: 'Auf „vegan“ achten – ohne Milch und Butter.' });
 z('sojagranulat', 'Soja-Hack (Sojagranulat, trocken)', 'trocken', 'g', '#a0703a', [340, 48, 14, 1.5, 17, 9, 250], { al: ['soja'], fe: 1, ca: 1, tip: 'Steht meist bei Reis und Hülsenfrüchten oder im Bio-Regal.' });
 z('mie', 'Mie-Nudeln ohne Ei', 'trocken', 'g', '#e8c27a', [350, 11, 70, 2, 4, 1.5, 25], { al: ['gluten'], tip: 'Auf „ohne Ei“ achten – oder Vollkorn-Spaghetti nehmen.' });
