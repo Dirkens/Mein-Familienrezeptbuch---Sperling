@@ -16,7 +16,7 @@ const SECTIONS = [
 ];
 
 const ALLERGENS = {
-  ei: 'Ei', gluten: 'Gluten', soja: 'Soja', nuesse: 'Nüsse', erdnuss: 'Erdnuss',
+  milch: 'Milch', ei: 'Ei', gluten: 'Gluten', soja: 'Soja', nuesse: 'Nüsse', erdnuss: 'Erdnuss',
   sesam: 'Sesam', senf: 'Senf', sellerie: 'Sellerie'
 };
 
@@ -137,6 +137,13 @@ z('himbeeren', 'Himbeeren', 'obst', 'g', '#c2255c', [43, 1.3, 5, 0.3, 5, 1, 40],
 z('kaffee', 'Kaffee oder Espresso, gemahlen', 'getraenke', 'g', '#3b2314', null, {});
 z('gfmehl', 'Mehlmischung, glutenfrei', 'trocken', 'g', '#f3ead8', [350, 4, 79, 1, 3, 1, 15], { tip: 'Normales Weizenmehl geht auch – dann ist das Gebäck nicht glutenfrei.' });
 z('lemoncurd', 'Lemon Curd, milchfrei', 'trocken', 'g', '#f5d020', [300, 1, 60, 6, 0, 0.2, 5], { al: ['ei'], tip: 'Klassischer Lemon Curd enthält Butter – auf „vegan“ oder „milchfrei“ achten. Oft im Marmeladen-Regal.' });
+// Milchprodukte: nur in eigenen/Familienrezepten als Original, dort mit milchfreier Alternative (sw)
+z('milch', 'Milch', 'kuehl', 'ml', '#fdfdf8', [64, 3.4, 4.8, 3.5, 0, 0, 120], { al: ['milch'] });
+z('butter', 'Butter', 'kuehl', 'g', '#f7e08a', [740, 0.7, 0.6, 82, 0, 0, 15], { al: ['milch'] });
+z('kondensmilch', 'Kondensmilch', 'trocken', 'ml', '#f3e6c8', [135, 6.5, 10, 7.5, 0, 0.1, 240], { al: ['milch'] });
+z('mascarpone', 'Mascarpone', 'kuehl', 'g', '#fbf6e6', [400, 4.5, 4, 41, 0, 0, 80], { al: ['milch'], ap: [250, 'Becher'] });
+z('sahne', 'Schlagsahne', 'kuehl', 'ml', '#fdf9ec', [300, 2.4, 3.3, 31, 0, 0, 80], { al: ['milch'], ap: [200, 'Becher'] });
+z('lemoncurdb', 'Lemon Curd', 'trocken', 'g', '#f5d020', [300, 1.5, 58, 7, 0, 0.2, 10], { al: ['ei', 'milch'] });
 z('puderzucker', 'Puderzucker', 'trocken', 'g', '#f7f5f0', [400, 0, 100, 0, 0, 0, 1], {});
 z('konfituere', 'Gelee oder Konfitüre (z. B. Johannisbeere)', 'trocken', 'g', '#b3263a', [250, 0.3, 60, 0, 1, 0.3, 10], {});
 z('biozitrone', 'Bio-Zitrone (für die Schale)', 'obst', 'Stk', '#f2d64b', null, {});
@@ -1224,38 +1231,42 @@ const TOFU_ALT_KITA = {
 
 /* Familienrezepte: werden beim ersten Start einmalig als EIGENE Rezepte angelegt
    (danach bearbeitbar und löschbar wie alle eigenen Rezepte). */
+/* sw: Originalzutat → milchfreie Alternative (gleiche Menge) */
 const SEED_OWN = [
   {
-    id: 'f1', own: 1, vk: 'dumplings', cat: 'suess', t: 'Birnen und Klöße', d: 'Familienrezept: süße Klöße, in Birnensud gegart. Milch und Butter sind durch Sojadrink und Margarine ersetzt.', min: 45, lvl: 'mittel', srv: 4, p: 'ei', kid: 1, prep: 0, sea: ['herbst','winter'],
-    ing: [['birne', 1000], ['sojadrink', 500], ['margarine', 100], ['weizenmehl', 250], ['ei', 2], ['zucker', 55], ['salz', 1]],
+    id: 'f1', own: 1, vk: 'dumplings', cat: 'suess', t: 'Birnen und Klöße', d: 'Familienrezept: süße Klöße, in Birnensud gegart. Mit milchfreier Alternative.', min: 45, lvl: 'mittel', srv: 4, p: 'ei', kid: 1, prep: 0, sea: ['herbst','winter'],
+    sw: { milch: 'sojadrink', butter: 'margarine' },
+    ing: [['birne', 1000], ['milch', 500], ['butter', 100], ['weizenmehl', 250], ['ei', 2], ['zucker', 55], ['salz', 1]],
     bas: [], fx: {}, al: [],
     st: [
       'Birnen schälen, vierteln und entkernen.',
       '1,5 l Wasser mit gut zwei Dritteln des Zuckers aufkochen, die Birnen darin 10 Minuten weich köcheln und bei kleiner Hitze warm halten.',
-      'Für die Klöße Sojadrink mit Margarine, einer Prise Salz und dem restlichen Zucker aufkochen.',
+      'Für die Klöße Milch mit Butter, einer Prise Salz und dem restlichen Zucker aufkochen.',
       'Mehl auf einmal hineinschütten und kräftig rühren, bis sich der Teig als Kloß vom Topfboden löst. 5 Minuten abkühlen lassen.',
       'Die Eier nacheinander unterrühren, bis der Teig glatt glänzt.',
       'Mit zwei nassen Esslöffeln Klöße abstechen, in den leicht siedenden Birnensud geben und 10–15 Minuten garziehen lassen, bis sie oben schwimmen. Mit Birnen und etwas Sud servieren.'
     ]
   },
   {
-    id: 'f2', own: 1, vk: 'deviled', cat: 'kalt', t: 'Gefüllte Eier (Mutti)', d: 'Muttis Partyrezept mit cremiger Eigelb-Füllung. Statt Kondensmilch kommt Soja-Cuisine hinein. Original: 30 Eier für etwa 10 Personen.', min: 30, lvl: 'leicht', srv: 10, p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    ing: [['ei', 30], ['zwiebel', 40], ['sojacuisine', 30], ['rapsoel', 110], ['senf', 1.5], ['zucker', 4], ['essig', 0.3], ['salz', 3], ['pfeffer', 2]],
+    id: 'f2', own: 1, vk: 'deviled', cat: 'kalt', t: 'Gefüllte Eier (Mutti)', d: 'Muttis Partyrezept mit cremiger Eigelb-Füllung. Mit milchfreier Alternative. Original: 30 Eier für etwa 10 Personen.', min: 30, lvl: 'leicht', srv: 10, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { kondensmilch: 'sojacuisine' },
+    ing: [['ei', 30], ['zwiebel', 40], ['kondensmilch', 30], ['rapsoel', 110], ['senf', 1.5], ['zucker', 4], ['essig', 0.3], ['salz', 3], ['pfeffer', 2]],
     bas: [], fx: {}, al: [],
     st: [
       'Eier 12–15 Minuten hart kochen und abkühlen lassen.',
       'Eier pellen und einen Moment in kaltes Wasser legen. Dann längs halbieren und das Eigelb herauslösen.',
       'Eigelb fein zerdrücken. Öl, Salz, Zucker, Senf, 2–3 EL Wasser (bei 30 Eiern), Essig und die fein geriebene Zwiebel unterrühren.',
-      'Mit einem Schuss Soja-Cuisine statt Kondensmilch cremig rühren und abschmecken.',
+      'Mit einem Schuss Kondensmilch cremig rühren und abschmecken.',
       'Die Creme in die Eiweißhälften füllen oder spritzen und 3–4× Pfeffer darüberstreuen.'
     ]
   },
   {
-    id: 'f3', own: 1, vk: 'angeleyes', cat: 'suess', t: 'Engelsaugen', d: 'Familienrezept: zarte Plätzchen mit Gelee-Füllung. Butter ist durch pflanzliche Margarine ersetzt. Ergibt etwa 30 Stück.', min: 75, lvl: 'mittel', srv: 10, p: 'sonstige', kid: 1, prep: 1, sea: ['winter'],
-    ing: [['margarine', 150], ['puderzucker', 80], ['ei', 2], ['salz', 1], ['biozitrone', 1], ['weizenmehl', 240], ['konfituere', 100]],
+    id: 'f3', own: 1, vk: 'angeleyes', cat: 'suess', t: 'Engelsaugen', d: 'Familienrezept: zarte Plätzchen mit Gelee-Füllung. Mit milchfreier Alternative. Ergibt etwa 30 Stück.', min: 75, lvl: 'mittel', srv: 10, p: 'sonstige', kid: 1, prep: 1, sea: ['winter'],
+    sw: { butter: 'margarine' },
+    ing: [['butter', 150], ['puderzucker', 80], ['ei', 2], ['salz', 1], ['biozitrone', 1], ['weizenmehl', 240], ['konfituere', 100]],
     bas: [], fx: {}, al: [],
     st: [
-      'Margarine, 70 g Puderzucker, die 2 Eigelb (das Eiweiß wird nicht gebraucht), Salz, abgeriebene Zitronenschale und Mehl mit den Knethaken zu einem glatten Teig verkneten. Mindestens ½ Stunde (besser 1–2 Stunden) kalt stellen.',
+      'Butter, 70 g Puderzucker, die 2 Eigelb (das Eiweiß wird nicht gebraucht), Salz, abgeriebene Zitronenschale und Mehl mit den Knethaken zu einem glatten Teig verkneten. Mindestens ½ Stunde (besser 1–2 Stunden) kalt stellen.',
       'Ein Backblech mit Backpapier auslegen. Den Backofen auf 180 °C Umluft (200 °C Ober-/Unterhitze) vorheizen.',
       'Aus dem Teig kleine Kugeln formen und aufs Blech setzen. Mit einem in Mehl getauchten Kochlöffelstiel Mulden hineindrücken – nicht durchbohren.',
       'Gelee oder Konfitüre glatt rühren und mit einem kleinen Löffel oder Spritzbeutel in die Mulden füllen.',
@@ -1278,11 +1289,12 @@ const SEED_OWN = [
   },
   {
     id: 'f5', own: 1, vk: 'pancakes', img: 'fotos/f5.jpg', src: { n: 'familienkost.de (Jenny Böhme)', u: 'https://www.familienkost.de/rezept_pfannkuchen-grundrezept.html' },
-    cat: 'suess', t: 'Pfannkuchen (Grundrezept)', d: 'Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Milch ist durch Sojadrink ersetzt.', min: 15, lvl: 'leicht', srv: 4, p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    ing: [['ei', 4], ['zucker', 40], ['sojadrink', 500], ['salz', 1], ['weizenmehl', 250], ['backpulver', 0.5], ['rapsoel', 20]],
+    cat: 'suess', t: 'Pfannkuchen (Grundrezept)', d: 'Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Mit milchfreier Alternative.', min: 15, lvl: 'leicht', srv: 4, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { milch: 'sojadrink' },
+    ing: [['ei', 4], ['zucker', 40], ['milch', 500], ['salz', 1], ['weizenmehl', 250], ['backpulver', 0.5], ['rapsoel', 20]],
     bas: [], fx: {}, al: [],
     st: [
-      'Eier und Zucker schaumig schlagen, dann den Sojadrink einrühren. Für Kleinkinder den Zucker weglassen.',
+      'Eier und Zucker schaumig schlagen, dann die Milch einrühren. Für Kleinkinder den Zucker weglassen.',
       'Salz, Mehl und Backpulver zugeben und zu einem glatten Teig verrühren. Wenn Zeit ist, 30 Minuten quellen lassen.',
       'Etwas Öl in der Pfanne erhitzen, eine Kelle Teig hineingeben und durch Schwenken verteilen.',
       'Stocken lassen, wenden und die zweite Seite bei mittlerer Hitze goldbraun backen. Mit dem restlichen Teig wiederholen.'
@@ -1303,14 +1315,15 @@ const SEED_OWN = [
     ]
   },
   {
-    id: 'f7', own: 1, vk: 'tiramisu', img: 'fotos/f7.jpg',
-    cat: 'suess', t: 'Tiramisu (milchfrei)', d: 'Klassisch geschichtet, ohne rohe Eier und ohne Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee.', min: 25, lvl: 'leicht', srv: 6, p: 'sonstige', kid: 0, prep: 1, sea: ['all'],
-    ing: [['loeffelbiskuit', 200], ['frischkaese', 300], ['schlagcreme', 250], ['puderzucker', 60], ['kaffee', 20], ['kakao', 10], ['himbeeren', 125]],
+    id: 'f7', own: 1, vk: 'tiramisu', img: 'fotos/f7.jpg', src: { n: 'einfachbacken.de', u: 'https://www.einfachbacken.de/rezepte/tiramisu-einfach-selbstgemacht', l: 'Zum Originalrezept (andere Mengen möglich)' },
+    sw: { mascarpone: 'frischkaese', sahne: 'schlagcreme' },
+    cat: 'suess', t: 'Tiramisu', d: 'Mit Mascarpone und Sahne geschichtet, ohne rohe Eier und Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee.', min: 25, lvl: 'leicht', srv: 6, p: 'sonstige', kid: 0, prep: 1, sea: ['all'],
+    ing: [['loeffelbiskuit', 200], ['mascarpone', 300], ['sahne', 250], ['puderzucker', 60], ['kaffee', 20], ['kakao', 10], ['himbeeren', 125]],
     bas: [], fx: {}, al: [],
     st: [
       'Aus dem Kaffee etwa 250 ml starken Kaffee kochen und abkühlen lassen.',
-      'Die gut gekühlte Schlagcreme steif schlagen.',
-      'Frischkäse-Alternative mit dem Puderzucker glatt rühren und die Schlagcreme vorsichtig unterheben.',
+      'Die gut gekühlte Sahne steif schlagen.',
+      'Mascarpone mit dem Puderzucker glatt rühren und die Sahne vorsichtig unterheben.',
       'Die Hälfte der Löffelbiskuits kurz in den Kaffee tauchen, in eine Form legen und mit der Hälfte der Creme bestreichen. Mit dem Rest wiederholen.',
       'Abgedeckt mindestens 4 Stunden, am besten über Nacht, kalt stellen.',
       'Vor dem Servieren mit Kakao bestäuben und mit Himbeeren anrichten. Für Kinder eine Portion mit Kakao statt Kaffee tränken.'
@@ -1319,7 +1332,8 @@ const SEED_OWN = [
   {
     id: 'f8', own: 1, vk: 'kokoswuerfel', img: 'fotos/f8.jpg', src: { n: 'lecker.de', u: 'https://www.lecker.de/zitronen-happen-im-kokosmantel-76935.html', foto: 0 },
     cat: 'suess', t: 'Zitronen-Happen im Kokosmantel', d: 'Saftige Biskuitwürfel mit Zitronenguss und Kokos. Ergibt 16 Stück (1 Portion = 1 Stück).', min: 60, lvl: 'mittel', srv: 16, p: 'ei', kid: 0, prep: 1, sea: ['all'],
-    ing: [['ei', 4], ['zucker', 150], ['staerke', 50], ['gfmehl', 90], ['backpulver', 0.5], ['lemoncurd', 120], ['puderzucker', 100], ['zitrone', 60], ['kokos', 120]],
+    sw: { lemoncurdb: 'lemoncurd' },
+    ing: [['ei', 4], ['zucker', 150], ['staerke', 50], ['gfmehl', 90], ['backpulver', 0.5], ['lemoncurdb', 120], ['puderzucker', 100], ['zitrone', 60], ['kokos', 120]],
     bas: [], fx: {}, al: [],
     st: [
       'Den Ofen auf 160 °C Umluft (180 °C Ober-/Unterhitze) vorheizen und eine quadratische Form (24 × 24 cm) mit Backpapier auslegen.',
@@ -1330,3 +1344,38 @@ const SEED_OWN = [
     ]
   }
 ];
+
+/* Stand der Rezepte vor „Original + Alternative“: [Prüfsumme aus Zutaten und Schritten, Titel, Beschreibung].
+   Unveränderte gespeicherte Rezepte werden damit einmalig aktualisiert, bearbeitete bleiben unangetastet. */
+const SEED_OLD = {
+ "f1": [
+  489351807,
+  "Birnen und Klöße",
+  "Familienrezept: süße Klöße, in Birnensud gegart. Milch und Butter sind durch Sojadrink und Margarine ersetzt."
+ ],
+ "f2": [
+  1279449846,
+  "Gefüllte Eier (Mutti)",
+  "Muttis Partyrezept mit cremiger Eigelb-Füllung. Statt Kondensmilch kommt Soja-Cuisine hinein. Original: 30 Eier für etwa 10 Personen."
+ ],
+ "f3": [
+  111574609,
+  "Engelsaugen",
+  "Familienrezept: zarte Plätzchen mit Gelee-Füllung. Butter ist durch pflanzliche Margarine ersetzt. Ergibt etwa 30 Stück."
+ ],
+ "f5": [
+  1749178842,
+  "Pfannkuchen (Grundrezept)",
+  "Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Milch ist durch Sojadrink ersetzt."
+ ],
+ "f7": [
+  4052498465,
+  "Tiramisu (milchfrei)",
+  "Klassisch geschichtet, ohne rohe Eier und ohne Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee."
+ ],
+ "f8": [
+  2605120267,
+  "Zitronen-Happen im Kokosmantel",
+  "Saftige Biskuitwürfel mit Zitronenguss und Kokos. Ergibt 16 Stück (1 Portion = 1 Stück)."
+ ]
+};

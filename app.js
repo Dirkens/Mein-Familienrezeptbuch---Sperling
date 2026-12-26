@@ -42,7 +42,7 @@ const I = {
 /* ---------- Speicher ---------- */
 const DEF = {
   ver: 3, favs: [], plan: null, portions: 3, kitaOn: true, kitaPortions: 1, preferFav: true,
-  checked: {}, pantry: {}, extras: [], own: [], staplesOn: true, staples: {}, custom: [], prod: {},
+  checked: {}, pantry: {}, extras: [], own: [], staplesOn: true, staples: {}, custom: [], prod: {}, alt: {}, altAll: false,
   hidden: [], noTofu: 1, tofuAlt: {}, kitaNoTofu: true,
   f: { cat: 'alle', time: 0, vegan: false, kid: false, prep: false, no: [] }
 };
@@ -69,6 +69,17 @@ function registerOwn(r) {
 S.own = S.own || []; S.seeded = S.seeded || [];
 for (const r of SEED_OWN) if (!S.seeded.includes(r.id)) { S.seeded.push(r.id); if (!S.own.some(x => x.id === r.id)) S.own.push(structuredClone(r)); }
 S.hidden = (S.hidden || []).filter(id => !SEED_OWN.some(r => r.id === id));
+if (!S.altSeed) {
+  S.altSeed = 1;
+  for (const o of S.own) {
+    const old = SEED_OLD[o.id], neu = SEED_OWN.find(r => r.id === o.id);
+    if (!old || !neu || hash(JSON.stringify([o.ing, o.st])) !== old[0]) continue;
+    Object.assign(o, structuredClone({ ing: neu.ing, st: neu.st, sw: neu.sw }));
+    if (neu.src) o.src = { ...neu.src };
+    if (o.t === old[1]) o.t = neu.t;
+    if (o.d === old[2] || o.d === old[2].slice(0, 160)) o.d = neu.d;
+  }
+}
 S.own.forEach(registerOwn);
 S.hidden = (S.hidden || []).filter(id => R[id] && !R[id].own);
 S.hidden.forEach(id => { const i = RECIPES.findIndex(r => r.id === id); if (i >= 0) RECIPES.splice(i, 1); });
@@ -114,11 +125,15 @@ function approx(ing, amt, up) {
   return 'ca. ' + frac(n) + ' ' + lbl;
 }
 const stepText = (s, f) => s.replace(/\{(\d+) ml\}/g, (m, v) => fmtAmt(v * f, 'ml'));
-function allergens(r) { const s = new Set(r.al || []); for (const [id] of [...r.ing, ...r.bas]) (ING[id].al || []).forEach(a => s.add(a)); return [...s]; }
-const isVegan = r => !allergens(r).includes('ei');
+/* Original oder milchfreie Alternative: Auswahl je Rezept, sonst die allgemeine Einstellung */
+const useAlt = r => !!r.sw && (S.alt[r.id] ?? S.altAll);
+const ingOf = r => useAlt(r) ? r.ing.map(([id, amt]) => [r.sw[id] || id, amt]) : r.ing;
+const milchfrei = r => !allergens(r).includes('milch') && !r.ing.some(([id]) => ING[id].own);
+function allergens(r) { const s = new Set(r.al || []); for (const [id] of [...ingOf(r), ...r.bas]) (ING[id].al || []).forEach(a => s.add(a)); return [...s]; }
+const isVegan = r => !allergens(r).some(a => a === 'ei' || a === 'milch');
 function nutrition(r) {
   const t = [0, 0, 0, 0, 0, 0, 0];
-  for (const [id, amt] of [...r.ing, ...r.bas]) {
+  for (const [id, amt] of [...ingOf(r), ...r.bas]) {
     const g = ING[id]; if (!g.n || !g.n.length) continue;
     const f = g.unit === 'Stk' ? amt : (g.unit === 'g' || g.unit === 'ml') ? amt / 100 : 0;
     g.n.forEach((v, i) => t[i] += v * f);
@@ -281,7 +296,7 @@ const tofuWho = k => k === 1 ? '1 Person' : k + ' Personen';
 function boxAllergens(r) {
   const sp = r.cat === 'kita' && tofuSplit(r, 1); if (!sp) return allergens(r);
   const st = new Set(r.al || []);
-  for (const [id] of [...r.ing, ...r.bas]) if (id !== sp.tofu) (ING[id].al || []).forEach(x => st.add(x));
+  for (const [id] of [...ingOf(r), ...r.bas]) if (id !== sp.tofu) (ING[id].al || []).forEach(x => st.add(x));
   (ING[sp.alt[0]].al || []).forEach(x => st.add(x));
   return [...st];
 }
@@ -295,14 +310,14 @@ function stepsOf(r, f) {
 /* ---------- Einkaufsliste ---------- */
 function buildList() {
   const m = new Map();
-  const put = (id, amt, label) => {
+  const put = (id, amt, label, sw) => {
     if (amt <= 0) return;
     const e = m.get(id) || { id, amt: 0, from: new Set() };
-    e.amt += amt; e.from.add(label); m.set(id, e);
+    e.amt += amt; e.from.add(label); if (sw) (e.sw || (e.sw = new Set())).add(sw); m.set(id, e);
   };
   const add = (r, srv, label) => {
     const f = srv / r.srv, sp = tofuSplit(r, srv);
-    for (const [id, amt] of [...r.ing, ...r.bas]) put(id, sp && id === sp.tofu ? amt * f * (srv - sp.k) / srv : amt * f, label || r.t);
+    for (const [id, amt] of [...ingOf(r), ...r.bas]) put(id, sp && id === sp.tofu ? amt * f * (srv - sp.k) / srv : amt * f, label || r.t, r.sw && !useAlt(r) && r.sw[id]);
     if (sp) put(sp.alt[0], sp.alt[1] * sp.k, (label || r.t) + ' (statt Tofu)');
   };
   const pl = P();
@@ -340,7 +355,7 @@ function ponText(items) {
   return lines.join('\n');
 }
 function listText(items) {
-  let out = `Wocheneinkaufsliste ${weekLabel()}\n(vegetarisch & milchfrei)\n`;
+  let out = `Wocheneinkaufsliste ${weekLabel()}\n(${items.some(e => (ING[e.id].al || []).includes('milch')) ? 'vegetarisch' : 'vegetarisch & milchfrei'})\n`;
   for (const [sec, name] of SECTIONS) {
     const its = items.filter(e => ING[e.id].sec === sec && !S.pantry[e.id] && !CK()[e.id]), cu = S.custom.filter(c => !c.done && c.sec === sec);
     if (!its.length && !cu.length) continue;
@@ -377,7 +392,7 @@ function card(r, extra = '') {
   <div class="tags">${tagHtml(r)}</div></div></article>`;
 }
 function tagHtml(r) {
-  return [r.own ? '<span class="tag o">eigenes Rezept</span>' : r.fam ? '<span class="tag o">Familienrezept</span>' : '', isVegan(r) ? '<span class="tag">vegan</span>' : '', r.kid ? '<span class="tag k">kindgerecht</span>' : '', r.prep ? '<span class="tag m">meal-prep-geeignet</span>' : ''].join('');
+  return [r.own ? '<span class="tag o">eigenes Rezept</span>' : r.fam ? '<span class="tag o">Familienrezept</span>' : '', isVegan(r) ? '<span class="tag">vegan</span>' : '', allergens(r).includes('milch') ? '<span class="tag mi">enthält Milch</span>' : '', r.kid ? '<span class="tag k">kindgerecht</span>' : '', r.prep ? '<span class="tag m">meal-prep-geeignet</span>' : ''].join('');
 }
 function filtered() {
   const q = ($('#q') && $('#q').value || S.q || '').trim().toLowerCase(), f = S.f;
@@ -485,7 +500,7 @@ function viewList() {
         <button class="ck" data-act="check" data-id="${e.id}" aria-pressed="${ck}" aria-label="${esc(g.name)} abhaken"><i>${ck ? I.check : ''}</i></button>
         <div class="tx" data-act="check" data-id="${e.id}"><span class="am">${l.a}</span><span class="nm">${esc(g.name)}</span>${l.ap ? ` <span class="fr">(${l.ap})</span>` : ''}
         <div class="fr">für: ${(f => f.length > 2 ? f.slice(0, 2).map(esc).join(', ') + ' + ' + (f.length - 2) + ' weitere' : f.map(esc).join(', '))([...e.from])}</div>
-        ${g.alt ? `<span class="tp">${ALT_HINT}${g.tip ? ' – ' + esc(g.tip) : ''}</span>` : g.tip ? `<span class="tp">${esc(g.tip)}</span>` : ''}${prodHtml(S.prod[e.id])}</div>
+        ${g.alt ? `<span class="tp">${ALT_HINT}${g.tip ? ' – ' + esc(g.tip) : ''}</span>` : g.tip ? `<span class="tp">${esc(g.tip)}</span>` : ''}${e.sw ? `<span class="swl">Alternative (milchfrei): ${[...e.sw].map(x => esc(ING[x].name)).join(', ')}</span>` : ''}${prodHtml(S.prod[e.id])}</div>
         <div class="acts">${thumb(e.id, g.name)}<button class="home" data-act="editProd" data-id="${e.id}" aria-label="${esc(g.name)}: Foto und Details">${I.edit}</button><button class="home" data-act="pantry" data-id="${e.id}" title="Habe ich schon zu Hause" aria-label="${esc(g.name)}: habe ich schon zu Hause">${I.home}</button></div></li>`;
     }).join('')}${own}</ul></section>`;
   }).join('');
@@ -501,6 +516,7 @@ function viewList() {
   <div class="settings">
     <label><input type="checkbox" data-act="kitaOn" ${S.kitaOn ? 'checked' : ''}> Kita-Vesperboxen (Mo–Fr)</label>
     <label><input type="checkbox" data-act="staplesOn" ${S.staplesOn ? 'checked' : ''}> Grundbedarf (Frühstück, Obst, Getränke)</label>
+    <label><input type="checkbox" data-act="altAll" ${S.altAll ? 'checked' : ''}> Bei allen Rezepten milchfreie Alternativen nehmen</label>
   </div>
   ${S.staplesOn ? `<details class="pantry" style="margin-bottom:14px"><summary>Grundbedarf pro Woche anpassen</summary><p class="hint">Was ihr jede Woche unabhängig von den Rezepten braucht. Häkchen entfernen, wenn ihr etwas nicht wollt.</p><div class="stl">${STAPLES.map(([id, amt, why]) => `<label><input type="checkbox" data-act="staple" data-id="${id}" ${S.staples[id] !== false ? 'checked' : ''}> <b>${fmtAmt(amt, ING[id].unit, true)} ${esc(ING[id].name)}</b> <span class="hint">– ${esc(why)}</span></label>`).join('')}</div></details>` : ''}
   ${extras}
@@ -584,7 +600,7 @@ function viewFavs() {
 
 /* ---------- Detail ---------- */
 function vitTip(r) {
-  const ids = r.ing.map(([id]) => id);
+  const ids = ingOf(r).map(([id]) => id);
   const fe = ids.filter(id => ING[id].fe), vc = ids.filter(id => ING[id].vc), ca = ids.filter(id => ING[id].ca);
   const nm = id => ING[id].name.split(/[ ,(]/)[0];
   let out = '';
@@ -596,10 +612,12 @@ function vitTip(r) {
 function viewDetail(r) {
   const fav = S.favs.includes(r.id), f = detailSrv / r.srv, n = nutrition(r), al = boxAllergens(r);
   const sp = tofuSplit(r, detailSrv), hidden = S.hidden.includes(r.id);
-  const ingLi = r.ing.map(([id, amt]) => {
+  const swBack = r.sw ? Object.fromEntries(Object.entries(r.sw).map(([a, b]) => [b, a])) : {}, altOn = useAlt(r);
+  const altLine = (id, a) => !r.sw ? '' : !altOn && r.sw[id] ? `<br><span class="swl">Alternative (milchfrei): ${fmtAmt(a, ING[r.sw[id]].unit)} ${esc(ING[r.sw[id]].name)}</span>` : altOn && swBack[id] ? `<br><span class="swl">Alternative für ${esc(ING[swBack[id]].name)}</span>` : '';
+  const ingLi = ingOf(r).map(([id, amt]) => {
     const g = ING[id], isT = sp && id === sp.tofu, a = isT ? amt * f * (detailSrv - sp.k) / detailSrv : amt * f, ap = approx(g, a);
     if (isT && a <= 0) return `<li><span class="amt">–</span><span><span class="dot" style="background:${g.color}"></span><s>${esc(g.name)}</s> <span class="hint">entfällt – ${sp.kita ? 'Box ohne Tofu' : 'alle essen ohne Tofu'}</span></span></li>`;
-    return `<li><span class="amt">${fmtAmt(a, g.unit)}${ap ? `<small>${ap}</small>` : ''}</span><span><span class="dot" style="background:${g.color}"></span>${esc(g.name)}${isT ? ` <span class="hint">für ${nf(detailSrv - sp.k)} ${detailSrv - sp.k === 1 ? 'Portion' : 'Portionen'}</span>` : ''}${g.alt ? `<br><span class="alt">${I.fridge}${ALT_HINT}</span>` : ''}${g.tip ? `<br><span class="hint">${esc(g.tip)}</span>` : ''}</span></li>`;
+    return `<li><span class="amt">${fmtAmt(a, g.unit)}${ap ? `<small>${ap}</small>` : ''}</span><span><span class="dot" style="background:${g.color}"></span>${esc(g.name)}${isT ? ` <span class="hint">für ${nf(detailSrv - sp.k)} ${detailSrv - sp.k === 1 ? 'Portion' : 'Portionen'}</span>` : ''}${altLine(id, a)}${g.alt ? `<br><span class="alt">${I.fridge}${ALT_HINT}</span>` : ''}${g.tip ? `<br><span class="hint">${esc(g.tip)}</span>` : ''}</span></li>`;
   }).join('') + (sp ? (() => { const g = ING[sp.alt[0]], a = sp.alt[1] * sp.k; return `<li class="tofu-li"><span class="amt">${fmtAmt(a, g.unit)}</span><span><span class="dot" style="background:${g.color}"></span>${esc(g.name)} <span class="tag t">${sp.kita ? 'statt Tofu' : 'statt Tofu · ' + tofuWho(sp.k)}</span></span></li>`; })() : '');
   const isK = r.cat === 'kita', tofuOn = isK ? S.kitaNoTofu : S.noTofu;
   const tofuBox = tofuIng(r) ? `<div class="tofu" id="tofuBox"><h4>${I.swap} Ohne Tofu – vegetarische Alternative</h4>
@@ -614,7 +632,7 @@ function viewDetail(r) {
     ${r.own ? '<p style="margin:0 0 6px">Eigenes Rezept – bitte selbst prüfen: milchfrei, ohne zugesetzten Zucker, salzarm, nicht scharf.</p><div class="ok hidden">' : '<div class="ok">'}<span class="pill">milchfrei</span><span class="pill">ohne zugesetzten Zucker</span><span class="pill">salzarm</span><span class="pill">nicht scharf</span><span class="pill">kalt essbar</span></div>
     <p style="margin:10px 0 0"><b>Allergene:</b> ${al.length ? al.map(a => `<span class="pill w">${ALLERGENS[a]}</span>`).join(' ') : 'keine der 14 Hauptallergene'}</p>
     <ul>${(r.safe || []).map(s => `<li>${esc(s)}</li>`).join('')}<li>Ganze Nüsse, ganze Trauben und harte Rohkost vermeiden – Trauben und Kirschtomaten längs vierteln.</li><li>Box mit Kühlakku transportieren.</li></ul></div>`
-    : `<p class="hint" style="margin-top:14px"><b>Allergene:</b> ${al.length ? al.map(a => ALLERGENS[a]).join(', ') : 'keine Hauptallergene'} · milchfrei${r.kid ? ' · Kinderportion vor dem Nachsalzen abnehmen' : ''}</p>`;
+    : `<p class="hint" style="margin-top:14px"><b>Allergene:</b> ${al.length ? al.map(a => ALLERGENS[a]).join(', ') : 'keine Hauptallergene'}${milchfrei(r) ? ' · milchfrei' : ''}${r.kid ? ' · Kinderportion vor dem Nachsalzen abnehmen' : ''}</p>`;
   const planBtn = r.cat === 'warm' || r.cat === 'kalt' ? `<button class="btn sec" data-act="toPlan" data-id="${r.id}">${I.cal}In den Wochenplan</button>` : r.cat === 'kita' ? `<button class="btn sec" data-act="toKita" data-id="${r.id}">${I.cal}Als Vesperbox planen</button>` : '';
   const nut = [['kcal', n[0], ''], ['Eiweiß', n[1], 'g'], ['Kohlenh.', n[2], 'g'], ['Fett', n[3], 'g'], ['Ballastst.', n[4], 'g'], ['Eisen', n[5], 'mg'], ['Calcium', n[6], 'mg']];
   return `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.t)}">
@@ -623,7 +641,7 @@ function viewDetail(r) {
   <div class="dwrap"><div class="hero">${pic(r)}<div class="photo-row"><label class="photo-btn" for="camIn">${I.cam}Foto aufnehmen</label><label class="photo-btn" for="photoIn">Aus Galerie</label>${photoOf(r) ? `<button class="photo-btn" data-act="rmPhoto" data-id="${r.id}">Foto löschen</button>` : ''}</div></div>
   <div class="dbody">
     <span class="tag" style="background:${CATS[r.cat].color};color:#fff">${CATS[r.cat].name}</span>${r.own ? ' <span class="tag o">eigenes Rezept</span>' : r.fam ? ' <span class="tag o">Familienrezept</span>' : ''}
-    <h2>${esc(r.t)}</h2><p class="lead">${esc(r.d)}</p>${r.src ? `<p class="hint">Quelle${r.img && r.src.foto !== 0 && !getPhoto(r.id) && photoOf(r) ? ' von Rezept und Foto' : ''}: <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.n)}</a></p>` : ''}
+    <h2>${esc(r.t)}</h2><p class="lead">${esc(r.d)}</p>${r.src ? `<p class="hint">${r.src.l ? esc(r.src.l) : 'Quelle'}${r.src.l ? '' : r.img && r.src.foto !== 0 && !getPhoto(r.id) && photoOf(r) ? ' von Rezept und Foto' : ''}: <a href="${esc(r.src.u)}" target="_blank" rel="noopener">${esc(r.src.n)}</a></p>` : ''}
     <div class="tags">${tagHtml(r)}</div>
     <div class="facts">
       <div class="fact"><small>Zeit</small><strong>${r.min} Min</strong></div>
@@ -640,12 +658,14 @@ function viewDetail(r) {
     ${hidden ? `<div class="note acc">${I.info}<p>Dieses Rezept hast du gelöscht. Es wird nicht mehr angezeigt oder eingeplant, bis du es wiederherstellst.</p></div>` : ''}
     ${kita}
     <h3 class="sec-h">Zutaten <span class="hint">für ${nf(detailSrv)} ${r.cat === 'kita' ? (detailSrv === 1 ? 'Box' : 'Boxen') : detailSrv === 1 ? 'Portion' : 'Portionen'}</span></h3>
+    ${r.sw ? `<div class="chips wrap swc" role="group" aria-label="Zutaten wählen"><button class="chip" data-act="useAlt" data-id="${r.id}" data-v="0" aria-pressed="${!altOn}">Original</button><button class="chip" data-act="useAlt" data-id="${r.id}" data-v="1" aria-pressed="${altOn}">Milchfreie Alternative</button></div>` : ''}
     <ul class="ings">${ingLi}</ul>
     ${bas ? `<p class="bas"><b>Außerdem:</b> ${esc(bas)}</p>` : ''}
     ${tofuBox}
     <h3 class="sec-h">Zubereitung</h3>
+    ${altOn ? `<p class="hint">Im Text stehen die Originalzutaten. Nimm stattdessen: ${Object.entries(r.sw).map(([a, b]) => `${esc(ING[a].name)} → ${esc(ING[b].name)}`).join(' · ')}.</p>` : ''}
     <ol class="steps">${stepsOf(r, f).map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
-    <h3 class="sec-h">Nährwerte pro ${r.cat === 'kita' ? 'Box' : 'Portion'} <span class="hint">(grob geschätzt${r.ing.some(([id]) => !ING[id].n) ? ', nur bekannte Zutaten' : ''})</span></h3>
+    <h3 class="sec-h">Nährwerte pro ${r.cat === 'kita' ? 'Box' : 'Portion'} <span class="hint">(grob geschätzt${ingOf(r).some(([id]) => !ING[id].n) ? ', nur bekannte Zutaten' : ''})</span></h3>
     <div class="nut">${nut.map(([l, v, u]) => `<div><strong>${nf(v, u === 'mg' && v < 10 ? 1 : 0)}${u ? ' ' + u : ''}</strong><small>${l}</small></div>`).join('')}</div>
     <div class="note" style="margin-top:14px">${I.bulb}<div>${vitTip(r) || '<p>Dazu passt ein Glas calciumreiches Mineralwasser.</p>'}</div></div>
   </div></div></div>`;
@@ -692,7 +712,7 @@ function openForm(r) {
   <h3 class="sec-h">Allergene</h3>
   <p class="hint">Bei bekannten Zutaten werden Allergene automatisch erkannt. Hier zusätzlich ankreuzen, was sonst noch enthalten ist.</p>
   <div class="fchk">${Object.entries(ALLERGENS).map(([k, n]) => `<label><input type="checkbox" class="fAl" value="${k}" ${(e.al || []).includes(k) ? 'checked' : ''}> ${n}</label>`).join('')}</div>
-  <p class="hint" style="margin-top:14px">Bitte nur vegetarische und milchfreie Rezepte eintragen. Eigene Rezepte werden nur auf diesem Gerät gespeichert.</p>
+  <p class="hint" style="margin-top:14px">Bitte nur vegetarische Rezepte eintragen. Enthält ein Rezept Milch, bitte oben als Allergen ankreuzen. Eigene Rezepte werden nur auf diesem Gerät gespeichert.</p>
   <div class="actions"><button class="btn" type="submit">Rezept speichern</button><button type="button" class="btn sec" data-act="closeForm">Abbrechen</button></div>
   <div id="fErr" class="ferr" role="alert"></div>
   </form>
@@ -727,6 +747,7 @@ function saveForm() {
     p: $('#fP').value, kid: $('#fKid').checked ? 1 : 0, prep: $('#fPrep').checked ? 1 : 0, sea: ['all'],
     ing, bas: [], st, fx, al: [...document.querySelectorAll('.fAl:checked')].map(x => x.value), created: formId ? (R[formId].created || Date.now()) : Date.now()
   };
+  if (formId && R[formId] && R[formId].sw) { const k = Object.entries(R[formId].sw).filter(([a]) => ing.some(([id]) => id === a)); if (k.length) r.sw = Object.fromEntries(k); }
   if (r.cat === 'kita') r.y = '1 Vesperbox';
   for (const k of ['img', 'src']) if (formId && R[formId] && R[formId][k]) r[k] = R[formId][k];
   if (formId && R[formId] && R[formId].vk && R[formId].cat === r.cat) r.vk = R[formId].vk;
@@ -776,7 +797,7 @@ function viewCook(r) {
   <div class="ch"><b>${esc(r.t)}</b><button class="round" data-act="closeCook" aria-label="Kochmodus schließen">${I.close}</button></div>
   <div class="bar"><i style="width:${(cookStep + 1) / n * 100}%"></i></div>
   <div class="mid"><div class="hint">Schritt ${cookStep + 1} von ${n}</div><div class="num">${cookStep + 1}</div><div class="txt">${esc(st[cookStep])}</div>
-  <details><summary>Zutaten anzeigen (${nf(detailSrv)} Portionen)</summary><ul>${r.ing.map(([id, amt]) => `<li>${fmtAmt(amt * f, ING[id].unit)} ${esc(ING[id].name)}</li>`).join('')}</ul></details></div>
+  <details><summary>Zutaten anzeigen (${nf(detailSrv)} Portionen)</summary><ul>${ingOf(r).map(([id, amt]) => `<li>${fmtAmt(amt * f, ING[id].unit)} ${esc(ING[id].name)}</li>`).join('')}</ul></details></div>
   <div class="nav"><button class="btn sec" data-act="cookPrev" ${cookStep === 0 ? 'disabled style="opacity:.4"' : ''}>Zurück</button>
   ${cookStep < n - 1 ? '<button class="btn" data-act="cookNext">Weiter</button>' : '<button class="btn acc" data-act="closeCook">Fertig – guten Appetit!</button>'}</div></div>`;
 }
@@ -905,6 +926,7 @@ document.addEventListener('click', async e => {
     case 'noTofu': S.noTofu = Math.min(Math.max(0, S.noTofu + +el.dataset.v), 12); save(); render(); break;
     case 'tofuAlt': S.tofuAlt[id] = +el.dataset.i; save(); render(); break;
     case 'staple': return;
+    case 'useAlt': S.alt[id] = el.dataset.v === '1'; save(); render(); break;
     case 'ckCustom': { const c = S.custom[+el.dataset.i]; c.done = !c.done; save(); render(); break; }
     case 'rmCustom': { const c = S.custom[+el.dataset.i]; removeCustom([c]); toast(`„${c.name}“ gelöscht`); break; }
     case 'rmDone': removeCustom(S.custom.filter(c => c.done)); toast('Abgehakte eigene Artikel gelöscht'); break;
@@ -940,6 +962,7 @@ document.addEventListener('change', e => {
   if (el.dataset.act === 'preferFav') { S.preferFav = el.checked; save(); }
   if (el.dataset.act === 'kitaOn') { S.kitaOn = el.checked; save(); render(); }
   if (el.dataset.act === 'kitaNoTofu') { S.kitaNoTofu = el.checked; save(); render(); }
+  if (el.dataset.act === 'altAll') { S.altAll = el.checked; S.alt = {}; save(); render(); }
   if (el.dataset.act === 'staplesOn') { S.staplesOn = el.checked; save(); render(); }
   if (el.dataset.act === 'staple') { S.staples[el.dataset.id] = el.checked; save(); render(); }
 });
