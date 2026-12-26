@@ -1,6 +1,6 @@
 # Mein vegetarisches Familien-Rezeptbuch
 
-Mobile Web-App (reines HTML/CSS/JS, kein Build nötig): 72 vegetarische, milchfreie Rezepte
+Mobile Web-App (reines HTML/CSS/JS, kein Build nötig): 72 vegetarische Rezepte (mit Ei und Milch, umschaltbar auf vegan)
 (26 warm, 16 kalt, 14 süß für 3 Portionen, dazu 16 Kita-Vesperboxen mit je 3 Snacks für ein 2-jähriges Kind), Wochenplan, automatische
 Einkaufsliste, Favoriten. Wocheneinkaufsliste mit Grundbedarf und eigenen Artikeln, Übergabe an die Einkaufslisten-App Pon (Zwischenablage, ein Artikel pro Zeile), Fotos per Kamera oder Galerie. Alle Daten bleiben lokal im Browser (localStorage).
 

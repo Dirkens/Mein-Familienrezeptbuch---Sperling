@@ -55,7 +55,7 @@ z('birne', 'Birnen, reif', 'obst', 'g', '#d8d26a', [55, 0.4, 12, 0.3, 3, 0.2, 9]
 z('ei', 'Eier', 'kuehl', 'Stk', '#f6d55c', [85, 7.5, 0.5, 6, 0, 1.1, 33], { al: ['ei'] });
 z('tofu', 'Tofu natur', 'kuehl', 'g', '#efe8d6', [120, 13, 1.5, 7, 0.5, 2.5, 350], { al: ['soja'], ca: 1, tip: 'Auf „Calciumsulfat“ als Gerinnungsmittel achten – dann steckt viel Calcium drin.' });
 z('raeuchertofu', 'Räuchertofu', 'kuehl', 'g', '#b08d57', [160, 16, 2, 9, 1, 2.5, 200], { al: ['soja'], ca: 1 });
-z('hummus', 'Hummus natur', 'kuehl', 'g', '#e3c58f', [250, 7, 14, 18, 6, 2.2, 40], { al: ['sesam'], ap: [200, 'Becher'], tip: 'Zutatenliste prüfen: ohne Joghurt.' });
+z('hummus', 'Hummus natur', 'kuehl', 'g', '#e3c58f', [250, 7, 14, 18, 6, 2.2, 40], { al: ['sesam'], ap: [200, 'Becher'] });
 
 // Pflanzliche Alternativen
 const CA_TIP = 'Auf „mit Calcium“ und „ungesüßt“ achten.';
@@ -113,7 +113,7 @@ z('kuerbis', 'Hokkaido-Kürbis', 'obst', 'g', '#ef8a2a', [40, 1.1, 8, 0.2, 2, 0.
 z('radieschen', 'Radieschen', 'obst', 'g', '#d6336c', [16, 0.7, 2, 0.1, 1.6, 0.3, 25], { vc: 1, ap: [150, 'Bund'] });
 z('rotebete', 'Rote Bete, gekocht (vakuumverpackt)', 'kuehl', 'g', '#8e1f4a', [40, 1.5, 8, 0.1, 2.5, 0.8, 20], { ap: [500, 'Packung'] });
 z('frischkaese', 'Pflanzliche Frischkäse-Alternative', 'pflanz', 'g', '#f7f2e6', [230, 3, 6, 21, 1, 0.5, 10], { alt: 1, ap: [150, 'Becher'], tip: 'Natur-Variante wählen. In herzhaften Gerichten passt auch Hummus.' });
-z('burgerbun', 'Vollkorn-Burgerbrötchen', 'brot', 'Stk', '#c98a45', [190, 7, 33, 3, 5, 1.6, 50], { al: ['gluten'], tip: 'Auf „vegan“ achten – ohne Milch und Butter.' });
+z('burgerbun', 'Vollkorn-Burgerbrötchen', 'brot', 'Stk', '#c98a45', [190, 7, 33, 3, 5, 1.6, 50], { al: ['gluten'], tip: 'Für die vegane Variante: ohne Milch und Butter.' });
 z('sojagranulat', 'Soja-Hack (Sojagranulat, trocken)', 'trocken', 'g', '#a0703a', [340, 48, 14, 1.5, 17, 9, 250], { al: ['soja'], fe: 1, ca: 1, tip: 'Steht meist bei Reis und Hülsenfrüchten oder im Bio-Regal.' });
 z('mie', 'Mie-Nudeln ohne Ei', 'trocken', 'g', '#e8c27a', [350, 11, 70, 2, 4, 1.5, 25], { al: ['gluten'], tip: 'Auf „ohne Ei“ achten – oder Vollkorn-Spaghetti nehmen.' });
 z('kokos', 'Kokosraspel', 'trocken', 'g', '#f4efe4', [620, 6, 6, 62, 14, 3, 25]);
@@ -131,15 +131,24 @@ const N0 = [0, 0, 0, 0, 0, 0, 0];
 z('rapsoel', 'Rapsöl', 'gewuerz', 'ml', '#e8c547', [820, 0, 0, 92, 0, 0, 0], B);
 z('olivenoel', 'Olivenöl', 'gewuerz', 'ml', '#a3a83a', [820, 0, 0, 92, 0, 0, 0], B);
 z('rosinen', 'Rosinen (ungeschwefelt)', 'trocken', 'g', '#6b3f2a', [300, 3, 68, 0.6, 5, 2, 50], {});
-z('loeffelbiskuit', 'Löffelbiskuits', 'trocken', 'g', '#e8c98a', [390, 8, 80, 4, 1, 1, 30], { al: ['ei', 'gluten'], tip: 'Zutatenliste prüfen: Manche Sorten enthalten Milch.' });
+z('loeffelbiskuit', 'Löffelbiskuits', 'trocken', 'g', '#e8c98a', [390, 8, 80, 4, 1, 1, 30], { al: ['ei', 'gluten'] });
 z('schlagcreme', 'Pflanzliche Schlagcreme, aufschlagbar', 'pflanz', 'ml', '#fbf7ee', [280, 1, 8, 27, 0.5, 0.2, 10], { alt: 1, al: ['soja'], tip: 'Auf „aufschlagbar“ achten und gut gekühlt verwenden.' });
 z('himbeeren', 'Himbeeren', 'obst', 'g', '#c2255c', [43, 1.3, 5, 0.3, 5, 1, 40], { vc: 1 });
 z('kaffee', 'Kaffee oder Espresso, gemahlen', 'getraenke', 'g', '#3b2314', null, {});
 z('gfmehl', 'Mehlmischung, glutenfrei', 'trocken', 'g', '#f3ead8', [350, 4, 79, 1, 3, 1, 15], { tip: 'Normales Weizenmehl geht auch – dann ist das Gebäck nicht glutenfrei.' });
-z('lemoncurd', 'Lemon Curd, milchfrei', 'trocken', 'g', '#f5d020', [300, 1, 60, 6, 0, 0.2, 5], { al: ['ei'], tip: 'Klassischer Lemon Curd enthält Butter – auf „vegan“ oder „milchfrei“ achten. Oft im Marmeladen-Regal.' });
-// Milchprodukte: nur in eigenen/Familienrezepten als Original, dort mit milchfreier Alternative (sw)
-z('milch', 'Milch', 'kuehl', 'ml', '#fdfdf8', [64, 3.4, 4.8, 3.5, 0, 0, 120], { al: ['milch'] });
-z('butter', 'Butter', 'kuehl', 'g', '#f7e08a', [740, 0.7, 0.6, 82, 0, 0, 15], { al: ['milch'] });
+z('lemoncurd', 'Lemon Curd, vegan', 'trocken', 'g', '#f5d020', [300, 0.5, 60, 6, 0, 0.2, 5], { tip: 'Auf „vegan“ achten – klassischer Lemon Curd enthält Butter und Ei.' });
+z('joghurt', 'Naturjoghurt, ungesüßt', 'kuehl', 'g', '#fbfaf5', [65, 3.8, 4.5, 3.6, 0, 0.1, 125], { al: ['milch'], ca: 1, ap: [500, 'Becher'], tip: 'Ohne Gelatine – steht in der Zutatenliste.' });
+z('frischk', 'Frischkäse natur', 'kuehl', 'g', '#fbf8ee', [250, 6, 3, 24, 0, 0.1, 85], { al: ['milch'], ap: [200, 'Becher'] });
+z('kaese', 'Milder Käse, gerieben (z. B. junger Gouda)', 'kuehl', 'g', '#f6cf5a', [350, 24, 1, 28, 0, 0.3, 750], { al: ['milch'], ca: 1, ap: [200, 'Packung'], tip: 'Vegetarisch einkaufen: auf „mikrobielles Lab“ achten.' });
+z('hartkaese', 'Würziger Hartkäse, gerieben', 'kuehl', 'g', '#f0dc9a', [390, 32, 0.5, 29, 0, 0.3, 1000], { al: ['milch'], ca: 1, ap: [100, 'Packung'], tip: 'Vegetarisch einkaufen: auf „mikrobielles Lab“ achten. Echter Parmesan enthält immer Kälberlab.' });
+z('halloumi', 'Grillkäse (Halloumi)', 'kuehl', 'g', '#f7f0d8', [320, 22, 2, 25, 0, 0.3, 700], { al: ['milch'], ca: 1, ap: [200, 'Packung'], tip: 'Vegetarisch einkaufen: auf „mikrobielles Lab“ achten.' });
+z('mozzarella', 'Mozzarella', 'kuehl', 'g', '#fdfcf6', [250, 18, 1, 19, 0, 0.2, 400], { al: ['milch'], ca: 1, ap: [125, 'Packung'], tip: 'Vegetarisch einkaufen: auf „mikrobielles Lab“ achten.' });
+// Vegane Alternativen zu Ei und Gebäck
+z('kichermehl', 'Kichererbsenmehl', 'trocken', 'g', '#ead08a', [350, 21, 50, 6, 11, 5, 50], { tip: 'Bei Mehl, Bio-Produkten oder im internationalen Regal. Immer ganz durchgaren.' });
+z('leinsamen', 'Leinsamen, geschrotet', 'trocken', 'g', '#8a5a34', [500, 22, 5, 37, 25, 6, 200], {});
+z('vbiskuit', 'Vegane Löffelbiskuits oder Zwieback', 'trocken', 'g', '#e8c98a', [390, 8, 78, 5, 2, 1, 30], { al: ['gluten'], tip: 'Auf „vegan“ achten.' });
+z('milch', 'Milch', 'kuehl', 'ml', '#fdfdf8', [64, 3.4, 4.8, 3.5, 0, 0, 120], { al: ['milch'], ca: 1 });
+z('butter', 'Butter', 'kuehl', 'g', '#f7e08a', [740, 0.7, 0.6, 82, 0, 0, 15], { al: ['milch'], ap: [250, 'Packung'] });
 z('kondensmilch', 'Kondensmilch', 'trocken', 'ml', '#f3e6c8', [135, 6.5, 10, 7.5, 0, 0.1, 240], { al: ['milch'] });
 z('mascarpone', 'Mascarpone', 'kuehl', 'g', '#fbf6e6', [400, 4.5, 4, 41, 0, 0, 80], { al: ['milch'], ap: [250, 'Becher'] });
 z('sahne', 'Schlagsahne', 'kuehl', 'ml', '#fdf9ec', [300, 2.4, 3.3, 31, 0, 0, 80], { al: ['milch'], ap: [200, 'Becher'] });
@@ -157,7 +166,7 @@ z('kurkuma', 'Kurkuma', 'gewuerz', 'TL', '#f0a500', N0, B);
 z('zimt', 'Zimt', 'gewuerz', 'TL', '#8b5a2b', N0, B);
 z('oregano', 'Oregano (getrocknet)', 'gewuerz', 'TL', '#6b8e23', N0, B);
 z('muskat', 'Muskat', 'gewuerz', 'Prise', '#9c6b3c', N0, B);
-z('bruehe', 'Gemüsebrühe-Pulver (salzarm)', 'gewuerz', 'TL', '#c9a227', N0, { ...B, al: ['sellerie'], tip: 'Kann Sellerie enthalten.' });
+z('bruehe', 'Gemüsebrühe-Pulver (salzarm)', 'gewuerz', 'TL', '#c9a227', N0, { ...B, al: ['sellerie'] });
 z('knoblauch', 'Knoblauch', 'gewuerz', 'Zehe', '#f2efe6', N0, B);
 z('ingwer', 'Ingwer (frisch)', 'gewuerz', 'g', '#d9b36c', N0, B);
 z('sojasauce', 'Sojasauce (salzreduziert)', 'gewuerz', 'EL', '#4a2c17', N0, { ...B, al: ['soja', 'gluten'] });
@@ -167,7 +176,7 @@ z('tomatenmark', 'Tomatenmark', 'gewuerz', 'EL', '#b22222', N0, B);
 z('backpulver', 'Backpulver', 'gewuerz', 'TL', '#eee', N0, B);
 
 const PROTEIN = {
-  linsen: 'Linsen', bohnen: 'Bohnen', kichererbsen: 'Kichererbsen', tofu: 'Tofu', ei: 'Ei', soja: 'Soja', erbsen: 'Erbsen', getreide: 'Vollkorn & Hirse'
+  linsen: 'Linsen', bohnen: 'Bohnen', kichererbsen: 'Kichererbsen', tofu: 'Tofu', ei: 'Ei', milch: 'Milch & Käse', soja: 'Soja', erbsen: 'Erbsen', getreide: 'Vollkorn & Hirse'
 };
 
 const CATS = {
@@ -180,24 +189,28 @@ const CATS = {
 /* Rezept: id, cat, t (Titel), d (Kurzbeschreibung), min, lvl, srv (Portionen), y (Ergibt),
    ing (max. 5 Hauptzutaten [id, Menge]), bas (Grundzutaten), st (max. 6 Schritte; {x ml} wird mit umgerechnet),
    p (Eiweißquelle), kid, prep, sea (Saison), safe (Kita-Sicherheit), v (Illustration) */
+/* sw: Zutat → vegane Alternative: 'id' (gleiche Menge), ['id', Menge] oder Liste davon.
+   Schritte: [vegetarisch|vegan] – die App zeigt die passende Fassung. ex: passt als Extra dazu, wenn es nicht vegan sein soll. */
 const RECIPES = [
   // ---------- Warme Gerichte (3 Portionen) ----------
   {
-    id: 'w1', cat: 'warm', t: 'Cremige Brokkoli-Pasta mit weißen Bohnen', d: 'Sahnig ohne Sahne: Hafer-Cuisine und Hefeflocken machen die Soße würzig.', min: 25, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['all'],
-    ing: [['nudeln', 240], ['brokkoli', 300], ['weiss', 180], ['hafercuisine', 150], ['hefeflocken', 15]],
+    id: 'w1', cat: 'warm', t: 'Cremige Brokkoli-Pasta mit weißen Bohnen', d: 'Sahnige Soße mit weißen Bohnen und würzigem Käse.', min: 25, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['all'],
+    sw: { sahne: 'hafercuisine', hartkaese: ['hefeflocken', 15] },
+    ing: [['nudeln', 240], ['brokkoli', 300], ['weiss', 180], ['sahne', 150], ['hartkaese', 40]],
     bas: [['olivenoel', 10], ['knoblauch', 1], ['muskat', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Reichlich Wasser in einem großen Topf aufkochen und leicht salzen. Brokkoli in kleine Röschen teilen, den Stiel schälen und fein würfeln.',
       'Nudeln nach Packungsangabe kochen. 4 Minuten vor Ende den Brokkoli mit in den Topf geben.',
       'Inzwischen den Knoblauch fein hacken. Bohnen in einem Sieb abspülen und abtropfen lassen.',
-      'Öl in einer großen Pfanne erhitzen und den Knoblauch 1 Minute andünsten. Bohnen und Hafer-Cuisine zugeben und kurz aufkochen.',
+      'Öl in einer großen Pfanne erhitzen und den Knoblauch 1 Minute andünsten. Bohnen und [Sahne|Hafer-Cuisine] zugeben und kurz aufkochen.',
       'Nudeln und Brokkoli abgießen, dabei {75 ml} Kochwasser auffangen. Alles mit der Soße mischen, bei Bedarf etwas Kochwasser zugeben.',
-      'Hefeflocken unterrühren, mit Muskat und Pfeffer abschmecken.'
+      '[Geriebenen Käse|Hefeflocken] unterrühren, mit Muskat und Pfeffer abschmecken.'
     ],
     v: {'k':'pasta','sauce':'#f1e6cf','items':['brokkoli','weiss'],'spr':'#e9b824'}
   },
   {
     id: 'w2', cat: 'warm', t: 'Rotes Linsen-Curry mit Kokosmilch', d: 'Mildes Curry mit Paprika und Spinat – Eisen und Vitamin C im Doppelpack.', min: 30, lvl: 'leicht', srv: 3, p: 'linsen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    ex: 'ein Klecks Naturjoghurt',
     ing: [['linsenrot', 190], ['kokosmilch', 300], ['paprika', 230], ['tkspinat', 230], ['reis', 190]],
     bas: [['rapsoel', 10], ['curry', 1.5], ['kurkuma', 1], ['ingwer', 8], ['bruehe', 1], ['salz', 1]],
     st: [
@@ -212,27 +225,29 @@ const RECIPES = [
   },
   {
     id: 'w3', cat: 'warm', t: 'Kichererbsen-Gemüse-Pfanne mit Couscous', d: 'Bunt gebratenes Gemüse, würzige Kichererbsen und ein cremiger Knoblauch-Dip.', min: 20, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 1, sea: ['sommer','herbst'],
-    ing: [['kicher', 360], ['zucchini', 230], ['paprika', 230], ['couscous', 190], ['sojajoghurt', 190]],
+    sw: { joghurt: 'sojajoghurt' },
+    ing: [['kicher', 360], ['zucchini', 230], ['paprika', 230], ['couscous', 190], ['joghurt', 190]],
     bas: [['olivenoel', 25], ['paprikapulver', 1.5], ['kreuzkuemmel', 1], ['knoblauch', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Couscous in eine Schüssel geben, mit {225 ml} kochendem Wasser übergießen, abdecken und 5 Minuten quellen lassen.',
       'Zucchini und Paprika waschen und in mundgerechte Würfel schneiden. Kichererbsen abspülen und abtropfen lassen.',
       'Öl in einer großen Pfanne erhitzen. Das Gemüse 5 Minuten bei mittlerer Hitze braten.',
       'Kichererbsen, Paprikapulver und Kreuzkümmel zugeben und weitere 4 Minuten braten.',
-      'Knoblauch fein reiben und mit dem Sojajoghurt, 1 Prise Salz und Pfeffer zu einem Dip verrühren.',
+      'Knoblauch fein reiben und mit dem [Joghurt|Sojajoghurt], 1 Prise Salz und Pfeffer zu einem Dip verrühren.',
       'Couscous mit einer Gabel auflockern und mit Gemüse und Dip servieren.'
     ],
     v: {'k':'pan','side':'couscous','dip':'#f7f2e6','items':['kicher','zucchini','paprika']}
   },
   {
     id: 'w4', cat: 'warm', t: 'Gemüse-Omelett mit Vollkornbrot', d: 'In 15 Minuten fertig – fluffig, durchgegart und voller Gemüse.', min: 15, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 0, sea: ['all'],
-    ing: [['ei', 6], ['sojadrink', 60], ['paprika', 150], ['spinat', 75], ['vkbrot', 230]],
+    sw: { ei: ['kichermehl', 150], milch: ['sojadrink', 300] },
+    ing: [['ei', 6], ['milch', 60], ['paprika', 150], ['spinat', 75], ['vkbrot', 230]],
     bas: [['rapsoel', 10], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Paprika waschen, entkernen und klein würfeln. Spinat waschen und grob hacken.',
-      'Eier mit Sojadrink, 1 Prise Salz und Pfeffer in einer Schüssel verquirlen.',
+      '[Eier mit Milch, 1 Prise Salz und Pfeffer in einer Schüssel verquirlen.|Kichererbsenmehl mit Sojadrink, 1 Prise Salz und Pfeffer glatt rühren und 5 Minuten quellen lassen.]',
       'Die Hälfte des Öls in einer beschichteten Pfanne erhitzen. Die Hälfte der Paprika 2 Minuten anbraten, die Hälfte des Spinats kurz zusammenfallen lassen.',
-      'Die Hälfte der Eimasse darübergießen, Deckel auflegen und bei kleiner Hitze 5–6 Minuten stocken lassen, bis das Ei ganz fest ist.',
+      '[Die Hälfte der Eimasse darübergießen, Deckel auflegen und bei kleiner Hitze 5–6 Minuten stocken lassen, bis das Ei ganz fest ist.|Die Hälfte des Teigs darübergießen und mit Deckel bei mittlerer Hitze 5 Minuten braten. Wenden und weitere 3–4 Minuten braten, bis er ganz durch ist.]',
       'Omelett auf einen Teller gleiten lassen und aus dem Rest ein zweites Omelett braten.',
       'In Stücke schneiden und mit Vollkornbrot servieren.'
     ],
@@ -240,6 +255,7 @@ const RECIPES = [
   },
   {
     id: 'w5', cat: 'warm', t: 'Tofu-Brokkoli-Pfanne mit Sesamsoße', d: 'Knuspriger Calcium-Tofu, Gemüse und eine cremige Tahin-Soße.', min: 30, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein Spiegelei',
     ing: [['tofu', 300], ['brokkoli', 300], ['moehre', 150], ['reis', 190], ['tahin', 30]],
     bas: [['rapsoel', 25], ['sojasauce', 1.5], ['ingwer', 8], ['knoblauch', 1]],
     st: [
@@ -254,6 +270,7 @@ const RECIPES = [
   },
   {
     id: 'w6', cat: 'warm', t: 'Mildes Bohnen-Chili mit Reis', d: 'Familien-Chili ohne Schärfe – Erwachsene würzen am Tisch nach.', min: 30, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    ex: 'ein Klecks Naturjoghurt oder etwas geriebener Käse',
     ing: [['kidney', 360], ['mais', 110], ['gehackt', 600], ['paprika', 230], ['reis', 190]],
     bas: [['rapsoel', 10], ['paprikapulver', 1.5], ['kreuzkuemmel', 1], ['oregano', 1], ['knoblauch', 1], ['salz', 1]],
     st: [
@@ -268,6 +285,7 @@ const RECIPES = [
   },
   {
     id: 'w7', cat: 'warm', t: 'Hirse-Gemüse-Pfanne mit Spiegelei', d: 'Eisenreiche Hirse mit Paprika – das Vitamin C hilft bei der Aufnahme.', min: 25, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 0, sea: ['sommer','herbst'],
+    sw: { ei: ['kicher', 240] },
     ing: [['hirse', 190], ['zucchini', 230], ['paprika', 230], ['ei', 3], ['fruehl', 40]],
     bas: [['rapsoel', 25], ['bruehe', 1], ['paprikapulver', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -275,14 +293,15 @@ const RECIPES = [
       'Zucchini und Paprika würfeln, Frühlingszwiebeln in feine Ringe schneiden.',
       'Die Hälfte des Öls in einer großen Pfanne erhitzen und das Gemüse 6 Minuten braten. Mit Paprikapulver würzen.',
       'Die Hirse unter das Gemüse mischen und warm halten.',
-      'Restliches Öl in einer zweiten Pfanne erhitzen. Eier hineingeben und mit Deckel 5–6 Minuten braten, bis Eiweiß und Eigelb ganz fest sind.',
-      'Hirse-Pfanne mit je einem Spiegelei servieren und mit Frühlingszwiebeln bestreuen.'
+      'Restliches Öl in einer zweiten Pfanne erhitzen. [Eier hineingeben und mit Deckel 5–6 Minuten braten, bis Eiweiß und Eigelb ganz fest sind.|Kichererbsen abspülen, trocken tupfen und darin 6 Minuten knusprig braten.]',
+      'Hirse-Pfanne mit [je einem Spiegelei|den Kichererbsen] servieren und mit Frühlingszwiebeln bestreuen.'
     ],
     v: {'k':'egg','base':'hirse','items':['zucchini','paprika','fruehl']}
   },
   {
     id: 'w8', cat: 'warm', t: 'Linsen-Bolognese mit Vollkorn-Spaghetti', d: 'Der Klassiker in vegetarisch: rote Linsen werden in der Tomatensoße schön sämig.', min: 30, lvl: 'leicht', srv: 3, p: 'linsen', kid: 1, prep: 1, sea: ['all'],
-    ing: [['linsenrot', 150], ['passiert', 530], ['moehre', 150], ['nudeln', 300], ['hefeflocken', 15]],
+    sw: { hartkaese: ['hefeflocken', 15] },
+    ing: [['linsenrot', 150], ['passiert', 530], ['moehre', 150], ['nudeln', 300], ['hartkaese', 40]],
     bas: [['olivenoel', 10], ['tomatenmark', 1], ['oregano', 1], ['knoblauch', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Möhren schälen und sehr fein würfeln oder raspeln. Knoblauch fein hacken.',
@@ -290,26 +309,28 @@ const RECIPES = [
       'Abgespülte Linsen, passierte Tomaten, {225 ml} Wasser und Oregano zugeben. Aufkochen und 15 Minuten köcheln lassen, gelegentlich umrühren.',
       'Inzwischen die Spaghetti in leicht gesalzenem Wasser nach Packungsangabe kochen.',
       'Bolognese mit wenig Salz und Pfeffer abschmecken.',
-      'Spaghetti abgießen, mit der Soße servieren und mit Hefeflocken bestreuen.'
+      'Spaghetti abgießen, mit der Soße servieren und mit [geriebenem Käse|Hefeflocken] bestreuen.'
     ],
     v: {'k':'pasta','sauce':'#c0392b','items':['linsenrot','moehre'],'spr':'#e9b824'}
   },
   {
     id: 'w9', cat: 'warm', t: 'Grünkohl-Kartoffel-Pfanne mit Räuchertofu', d: 'Wintergericht mit viel Calcium aus Grünkohl und Tofu.', min: 30, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 1, sea: ['winter'],
-    ing: [['kartoffel', 600], ['gruenkohl', 340], ['raeuchertofu', 150], ['zwiebel', 75], ['sojacuisine', 150]],
+    sw: { sahne: 'sojacuisine' },
+    ing: [['kartoffel', 600], ['gruenkohl', 340], ['raeuchertofu', 150], ['zwiebel', 75], ['sahne', 150]],
     bas: [['rapsoel', 25], ['senf', 1], ['muskat', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Kartoffeln schälen, in 2 cm große Würfel schneiden und in Salzwasser 12 Minuten kochen. Abgießen.',
       'Zwiebel und Räuchertofu klein würfeln.',
       'Öl in einer großen Pfanne erhitzen. Tofu und Zwiebel 5 Minuten anbraten.',
       'Den gefrorenen Grünkohl zugeben und 8 Minuten unter Rühren garen.',
-      'Kartoffeln, Soja-Cuisine und Senf unterrühren und 3 Minuten erhitzen.',
+      'Kartoffeln, [Sahne|Soja-Cuisine] und Senf unterrühren und 3 Minuten erhitzen.',
       'Mit Muskat, Pfeffer und wenig Salz abschmecken.'
     ],
     v: {'k':'pan','items':['kartoffel','gruenkohl','raeuchertofu','zwiebel']}
   },
   {
-    id: 'w10', cat: 'warm', t: 'Süßkartoffel-Bohnen-Eintopf mit Erdnussmus', d: 'Wärmender Eintopf, cremig durch Erdnussmus – ganz ohne Sahne.', min: 30, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    id: 'w10', cat: 'warm', t: 'Süßkartoffel-Bohnen-Eintopf mit Erdnussmus', d: 'Wärmender Eintopf, cremig durch Erdnussmus.', min: 30, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    ex: 'ein Klecks Naturjoghurt',
     ing: [['suesskart', 380], ['schwarz', 360], ['gehackt', 300], ['tkspinat', 230], ['erdnussmus', 45]],
     bas: [['rapsoel', 10], ['kreuzkuemmel', 1], ['paprikapulver', 1], ['bruehe', 1], ['ingwer', 8]],
     st: [
@@ -324,6 +345,7 @@ const RECIPES = [
   },
   {
     id: 'w11', cat: 'warm', t: 'Spaghetti Bolognese mit Soja-Hack', d: 'Wie der Klassiker – Soja-Hack bringt Biss und viel Eiweiß.', min: 30, lvl: 'leicht', srv: 3, p: 'soja', kid: 1, prep: 1, sea: ['all'],
+    ex: 'geriebener Käse',
     ing: [['nudeln', 300], ['sojagranulat', 75], ['passiert', 500], ['moehre', 150], ['zwiebel', 80]],
     bas: [['olivenoel', 15], ['tomatenmark', 1], ['oregano', 1], ['bruehe', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -338,26 +360,28 @@ const RECIPES = [
   },
   {
     id: 'w12', cat: 'warm', t: 'One-Pot-Tomaten-Linsen-Nudeln', d: 'Alles in einem Topf – die roten Linsen machen die Soße cremig.', min: 25, lvl: 'leicht', srv: 3, p: 'linsen', kid: 1, prep: 1, sea: ['all'],
-    ing: [['nudeln', 250], ['linsenrot', 100], ['passiert', 500], ['zucchini', 200], ['hefeflocken', 15]],
+    sw: { hartkaese: ['hefeflocken', 15] },
+    ing: [['nudeln', 250], ['linsenrot', 100], ['passiert', 500], ['zucchini', 200], ['hartkaese', 40]],
     bas: [['olivenoel', 15], ['knoblauch', 1], ['oregano', 1], ['bruehe', 1], ['salz', 1]],
     st: [
       'Zucchini klein würfeln, Knoblauch fein hacken. Linsen in einem Sieb abspülen.',
       'Öl in einem großen Topf erhitzen, Zucchini und Knoblauch 2 Minuten andünsten.',
       'Nudeln, Linsen, passierte Tomaten, {500 ml} Wasser, Brühpulver und Oregano zugeben und aufkochen.',
       'Zugedeckt bei mittlerer Hitze 12–14 Minuten köcheln, dabei öfter umrühren, bis die Nudeln gar sind.',
-      'Hefeflocken unterrühren und mit wenig Salz abschmecken.'
+      '[Geriebenen Käse|Hefeflocken] unterrühren und mit wenig Salz abschmecken.'
     ],
     v: {'k':'pasta','sauce':'#c0392b','items':['zucchini','linsenrot'],'spr':'#e9b824'}
   },
   {
-    id: 'w13', cat: 'warm', t: 'Cremige Spinat-Nudeln mit Kichererbsen', d: 'Grüne Rahmsoße ohne Sahne – Tomaten liefern das Vitamin C.', min: 25, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 1, sea: ['all'],
-    ing: [['nudeln', 300], ['kicher', 240], ['tkspinat', 225], ['tomate', 300], ['hafercuisine', 150]],
+    id: 'w13', cat: 'warm', t: 'Cremige Spinat-Nudeln mit Kichererbsen', d: 'Grüne Rahmsoße mit Spinat – Tomaten liefern das Vitamin C.', min: 25, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 1, sea: ['all'],
+    sw: { sahne: 'hafercuisine' },
+    ing: [['nudeln', 300], ['kicher', 240], ['tkspinat', 225], ['tomate', 300], ['sahne', 150]],
     bas: [['olivenoel', 15], ['knoblauch', 1], ['muskat', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Nudeln in leicht gesalzenem Wasser nach Packungsangabe kochen.',
       'Tomaten würfeln, Knoblauch fein hacken. Kichererbsen abspülen.',
       'Öl in einer großen Pfanne erhitzen. Knoblauch und gefrorenen Spinat bei mittlerer Hitze 6 Minuten auftauen lassen.',
-      'Hafer-Cuisine und Kichererbsen zugeben und 3 Minuten köcheln.',
+      '[Sahne|Hafer-Cuisine] und Kichererbsen zugeben und 3 Minuten köcheln.',
       'Tomaten unterheben und mit Muskat, Salz und Pfeffer abschmecken.',
       'Nudeln abgießen und mit der Soße mischen.'
     ],
@@ -365,6 +389,7 @@ const RECIPES = [
   },
   {
     id: 'w14', cat: 'warm', t: 'Kichererbsen-Burger', d: 'Saftige Patties aus Kichererbsen und Haferflocken – mit Salat und Tomate.', min: 30, lvl: 'mittel', srv: 3, p: 'kichererbsen', kid: 1, prep: 0, sea: ['all'],
+    ex: 'eine Scheibe Käse auf dem Patty',
     ing: [['burgerbun', 3], ['kicher', 240], ['hafer', 50], ['salat', 60], ['tomate', 150]],
     bas: [['rapsoel', 20], ['tomatenmark', 1], ['paprikapulver', 1], ['kreuzkuemmel', 0.5], ['senf', 1], ['salz', 1]],
     st: [
@@ -378,12 +403,14 @@ const RECIPES = [
     v: {'k':'burger','patty':'#c9893f'}
   },
   {
-    id: 'w15', cat: 'warm', t: 'Schwarze-Bohnen-Burger', d: 'Kräftige Bohnen-Patties, mit Ei gebunden – schnell gemacht.', min: 25, lvl: 'mittel', srv: 3, p: 'bohnen', kid: 1, prep: 0, sea: ['all'],
+    id: 'w15', cat: 'warm', t: 'Schwarze-Bohnen-Burger', d: 'Kräftige Bohnen-Patties – schnell gemacht.', min: 25, lvl: 'mittel', srv: 3, p: 'bohnen', kid: 1, prep: 0, sea: ['all'],
+    sw: { ei: ['leinsamen', 10] },
+    ex: 'eine Scheibe Käse auf dem Patty',
     ing: [['burgerbun', 3], ['schwarz', 240], ['hafer', 40], ['ei', 1], ['salat', 60]],
     bas: [['rapsoel', 20], ['tomatenmark', 1], ['paprikapulver', 1], ['kreuzkuemmel', 0.5], ['salz', 1]],
     st: [
       'Bohnen abspülen, abtropfen lassen und mit einer Gabel grob zerdrücken.',
-      'Ei, Haferflocken, Tomatenmark und Gewürze unterrühren und 5 Minuten quellen lassen.',
+      '[Ei, Haferflocken, Tomatenmark und Gewürze unterrühren und 5 Minuten quellen lassen.|Leinsamen mit 3 EL Wasser verrühren und 5 Minuten quellen lassen. Mit Haferflocken, Tomatenmark und Gewürzen unter die Bohnen kneten.]',
       '3 Patties formen und in Öl pro Seite 4–5 Minuten braten, bis sie ganz fest sind.',
       'Brötchen aufschneiden und kurz rösten. Salat waschen.',
       'Brötchen mit Salat und Patty belegen. Für das Kind in Stücke schneiden.'
@@ -392,12 +419,13 @@ const RECIPES = [
   },
   {
     id: 'w16', cat: 'warm', t: 'Räuchertofu-Burger mit Joghurt-Soße', d: 'Knusprige Tofuscheiben und eine milde Burgersoße.', min: 20, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 0, sea: ['all'],
-    ing: [['burgerbun', 3], ['raeuchertofu', 200], ['salat', 60], ['tomate', 150], ['sojajoghurt', 100]],
+    sw: { joghurt: 'sojajoghurt' },
+    ing: [['burgerbun', 3], ['raeuchertofu', 200], ['salat', 60], ['tomate', 150], ['joghurt', 100]],
     bas: [['rapsoel', 15], ['senf', 1], ['tomatenmark', 1], ['paprikapulver', 0.5]],
     st: [
       'Räuchertofu in 6 dünne Scheiben schneiden.',
       'Öl in einer Pfanne erhitzen und den Tofu pro Seite 3 Minuten knusprig braten.',
-      'Sojajoghurt mit Senf, Tomatenmark und Paprikapulver zu einer Burgersoße verrühren.',
+      '[Joghurt|Sojajoghurt] mit Senf, Tomatenmark und Paprikapulver zu einer Burgersoße verrühren.',
       'Salat waschen, Tomaten in Scheiben schneiden. Brötchen aufschneiden und kurz rösten.',
       'Brötchen mit Soße bestreichen und mit Salat, je 2 Tofuscheiben und Tomate belegen.'
     ],
@@ -405,13 +433,14 @@ const RECIPES = [
   },
   {
     id: 'w17', cat: 'warm', t: 'Gebratener Reis mit Ei und Erbsen', d: 'Asiatischer Pfannen-Klassiker – am besten mit Reis vom Vortag.', min: 30, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { ei: ['edamame', 150] },
     ing: [['reis', 190], ['ei', 3], ['erbsen', 150], ['moehre', 150], ['fruehl', 40]],
     bas: [['rapsoel', 20], ['sojasauce', 1.5], ['ingwer', 8], ['knoblauch', 1]],
     st: [
       'Reis nach Packungsangabe kochen und gut ausdampfen lassen (oder Reis vom Vortag nehmen).',
       'Möhren klein würfeln, Frühlingszwiebeln in Ringe schneiden, Ingwer und Knoblauch fein reiben.',
       'Öl in einer großen Pfanne erhitzen. Möhren 4 Minuten braten, Erbsen, Ingwer und Knoblauch 2 Minuten mitbraten.',
-      'Gemüse an den Rand schieben, Eier in die Mitte geben und unter Rühren vollständig stocken lassen.',
+      'Gemüse an den Rand schieben, [Eier in die Mitte geben und unter Rühren vollständig stocken lassen.|Edamame in die Mitte geben und 4 Minuten braten.]',
       'Reis zugeben und alles 3–4 Minuten kräftig braten.',
       'Mit Sojasauce abschmecken und mit Frühlingszwiebeln bestreuen.'
     ],
@@ -419,6 +448,7 @@ const RECIPES = [
   },
   {
     id: 'w18', cat: 'warm', t: 'Asia-Nudelpfanne mit Tofu und Erdnusssoße', d: 'Mild-nussige Soße und buntes Gemüse – in 20 Minuten auf dem Tisch.', min: 20, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein Spiegelei',
     ing: [['mie', 200], ['tofu', 200], ['tkasia', 400], ['erdnussmus', 40], ['fruehl', 30]],
     bas: [['rapsoel', 20], ['sojasauce', 1.5], ['ingwer', 8], ['knoblauch', 1]],
     st: [
@@ -433,6 +463,7 @@ const RECIPES = [
   },
   {
     id: 'w19', cat: 'warm', t: 'Mildes Kokos-Curry mit Kichererbsen und Brokkoli', d: 'Thai-Curry für die ganze Familie – ganz ohne Schärfe.', min: 30, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein Klecks Naturjoghurt',
     ing: [['kicher', 240], ['kokosmilch', 300], ['brokkoli', 300], ['paprika', 150], ['reis', 190]],
     bas: [['rapsoel', 10], ['curry', 1.5], ['ingwer', 8], ['sojasauce', 1], ['bruehe', 0.5]],
     st: [
@@ -447,6 +478,7 @@ const RECIPES = [
   },
   {
     id: 'w20', cat: 'warm', t: 'Asiatische Nudelsuppe mit Tofu', d: 'Wärmende Brühe mit Nudeln, Pilzen und Tofu – einfach und mild.', min: 20, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 0, sea: ['herbst','winter'],
+    ex: 'ein hart gekochtes Ei',
     ing: [['mie', 150], ['tofu', 200], ['champignons', 150], ['moehre', 100], ['fruehl', 30]],
     bas: [['bruehe', 2], ['sojasauce', 1.5], ['ingwer', 8], ['rapsoel', 10]],
     st: [
@@ -461,19 +493,21 @@ const RECIPES = [
   },
   {
     id: 'w21', cat: 'warm', t: 'Bratkartoffeln mit Spinat-Rührei', d: 'Deftig und schnell – das Rührei wird ganz durchgegart.', min: 30, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 0, sea: ['all'],
-    ing: [['kartoffel', 600], ['ei', 5], ['spinat', 100], ['fruehl', 30], ['sojadrink', 50]],
+    sw: { ei: ['kichermehl', 120], milch: ['sojadrink', 240] },
+    ing: [['kartoffel', 600], ['ei', 5], ['spinat', 100], ['fruehl', 30], ['milch', 50]],
     bas: [['rapsoel', 25], ['paprikapulver', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Kartoffeln schälen, in dünne Scheiben schneiden und in Salzwasser 5 Minuten vorkochen. Abgießen und ausdampfen lassen.',
       'Öl in einer großen Pfanne erhitzen und die Kartoffeln 12–15 Minuten goldbraun braten, öfter wenden. Mit Paprikapulver würzen.',
-      'Eier mit Sojadrink, Salz und Pfeffer verquirlen. Spinat grob hacken, Frühlingszwiebeln in Ringe schneiden.',
+      '[Eier mit Milch|Kichererbsenmehl mit Sojadrink], Salz und Pfeffer [verquirlen|glatt rühren]. Spinat grob hacken, Frühlingszwiebeln in Ringe schneiden.',
       'Kartoffeln an den Rand schieben, Spinat und Frühlingszwiebeln kurz anbraten.',
-      'Eimasse zugeben und unter Rühren vollständig stocken lassen.'
+      '[Eimasse zugeben und unter Rühren vollständig stocken lassen.|Teig zugeben, 3 Minuten stocken lassen, dann in Stücke teilen und 4–5 Minuten braten, bis nichts mehr flüssig ist.]'
     ],
     v: {'k':'pan','items':['kartoffel','ei_scr','spinat','fruehl']}
   },
   {
     id: 'w22', cat: 'warm', t: 'Mexikanische Reispfanne mit Bohnen', d: 'Bunte One-Pan-Pfanne – mild gewürzt, Erwachsene schärfen nach.', min: 30, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    ex: 'etwas geriebener Käse',
     ing: [['reis', 190], ['kidney', 240], ['mais', 140], ['paprika', 230], ['zwiebel', 80]],
     bas: [['rapsoel', 15], ['paprikapulver', 2], ['kreuzkuemmel', 1], ['tomatenmark', 1], ['bruehe', 1]],
     st: [
@@ -487,25 +521,27 @@ const RECIPES = [
   },
   {
     id: 'w23', cat: 'warm', t: 'Burrito-Wraps mit Bohnen und Reis', d: 'Warm gefüllte Wraps – gut vorzubereiten und zum Mitnehmen.', min: 30, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['all'],
-    ing: [['wraps', 5], ['schwarz', 240], ['reis', 100], ['paprika', 150], ['sojajoghurt', 100]],
+    sw: { joghurt: 'sojajoghurt' },
+    ing: [['wraps', 5], ['schwarz', 240], ['reis', 100], ['paprika', 150], ['joghurt', 100]],
     bas: [['rapsoel', 10], ['kreuzkuemmel', 1], ['paprikapulver', 1], ['salz', 1]],
     st: [
       'Reis nach Packungsangabe kochen.',
       'Paprika würfeln und in Öl 4 Minuten braten.',
       'Bohnen abspülen, zugeben, mit Kreuzkümmel, Paprikapulver und Salz würzen und leicht zerdrücken.',
       'Reis unter die Bohnenmischung heben.',
-      'Wraps kurz erwärmen, mit Sojajoghurt bestreichen und die Füllung daraufgeben.',
+      'Wraps kurz erwärmen, mit [Joghurt|Sojajoghurt] bestreichen und die Füllung daraufgeben.',
       'Seiten einschlagen, fest aufrollen und halbieren.'
     ],
     v: {'k':'wraps','items':['schwarz','paprika']}
   },
   {
-    id: 'w24', cat: 'warm', t: 'Bohnen-Mais-Quesadillas ohne Käse', d: 'Knusprige Tortilla-Ecken – Hefeflocken bringen den käsigen Geschmack.', min: 20, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 0, sea: ['all'],
-    ing: [['wraps', 6], ['kidney', 240], ['mais', 140], ['paprika', 150], ['hefeflocken', 15]],
+    id: 'w24', cat: 'warm', t: 'Bohnen-Mais-Quesadillas mit Käse', d: 'Knusprige Tortilla-Ecken mit geschmolzenem Käse.', min: 20, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 0, sea: ['all'],
+    sw: { kaese: ['hefeflocken', 15] },
+    ing: [['wraps', 6], ['kidney', 240], ['mais', 140], ['paprika', 150], ['kaese', 120]],
     bas: [['rapsoel', 10], ['paprikapulver', 1], ['kreuzkuemmel', 0.5]],
     st: [
       'Bohnen abspülen und mit einer Gabel grob zerdrücken.',
-      'Paprika fein würfeln und mit Mais, Hefeflocken und Gewürzen unter die Bohnen mischen.',
+      'Paprika fein würfeln und mit Mais, [Käse|Hefeflocken] und Gewürzen unter die Bohnen mischen.',
       '3 Wraps mit der Mischung bestreichen und mit je einem zweiten Wrap belegen.',
       'Wenig Öl in einer großen Pfanne erhitzen und jede Quesadilla pro Seite 2–3 Minuten knusprig braten.',
       'In Ecken schneiden und warm servieren.'
@@ -514,6 +550,7 @@ const RECIPES = [
   },
   {
     id: 'w25', cat: 'warm', t: 'Kürbis-Linsen-Suppe mit Kokosmilch', d: 'Samtige Wintersuppe – Hokkaido muss nicht geschält werden.', min: 30, lvl: 'leicht', srv: 3, p: 'linsen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    ex: 'ein Klecks Naturjoghurt',
     ing: [['kuerbis', 600], ['linsenrot', 150], ['kokosmilch', 200], ['moehre', 150], ['vkbrot', 150]],
     bas: [['rapsoel', 10], ['curry', 1], ['ingwer', 8], ['bruehe', 1.5], ['salz', 1]],
     st: [
@@ -527,12 +564,13 @@ const RECIPES = [
   },
   {
     id: 'w26', cat: 'warm', t: 'Pasta mit Erbsen-Pesto', d: 'Leuchtend grünes Pesto aus Erbsen, Mandeln und Zitrone.', min: 20, lvl: 'leicht', srv: 3, p: 'erbsen', kid: 1, prep: 1, sea: ['fruehling','sommer'],
-    ing: [['nudeln', 300], ['erbsen', 300], ['mandeln', 30], ['hefeflocken', 15], ['zitrone', 20]],
+    sw: { hartkaese: ['hefeflocken', 15] },
+    ing: [['nudeln', 300], ['erbsen', 300], ['mandeln', 30], ['hartkaese', 40], ['zitrone', 20]],
     bas: [['olivenoel', 30], ['knoblauch', 0.5], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Nudeln in leicht gesalzenem Wasser nach Packungsangabe kochen.',
       'Erbsen in wenig Wasser 3 Minuten garen und abgießen. Eine Handvoll zum Bestreuen beiseitelegen.',
-      'Erbsen mit Mandeln, Hefeflocken, Zitronensaft, Öl, Knoblauch und 4 EL Nudelwasser fein pürieren.',
+      'Erbsen mit Mandeln, [geriebenem Käse|Hefeflocken], Zitronensaft, Öl, Knoblauch und 4 EL Nudelwasser fein pürieren.',
       'Mit Salz und Pfeffer abschmecken.',
       'Nudeln abgießen, mit dem Pesto mischen und mit den übrigen Erbsen bestreuen.'
     ],
@@ -542,6 +580,7 @@ const RECIPES = [
   // ---------- Kalte Gerichte (3 Portionen) ----------
   {
     id: 'k1', cat: 'kalt', t: 'Hummus-Gemüse-Wraps', d: 'Knackige Rohkost und cremiger Hummus – schnell gerollt.', min: 15, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 0, sea: ['all'],
+    ex: 'zerbröselter Feta',
     ing: [['wraps', 5], ['hummus', 150], ['paprika', 150], ['gurke', 150], ['spinat', 45]],
     bas: [['paprikapulver', 1], ['pfeffer', 1]],
     st: [
@@ -556,6 +595,7 @@ const RECIPES = [
   },
   {
     id: 'k2', cat: 'kalt', t: 'Bunte Quinoa-Bowl mit schwarzen Bohnen', d: 'Sattmacher-Bowl mit Avocado, Mais und Paprika.', min: 25, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['sommer','herbst'],
+    ex: 'zerbröselter Feta',
     ing: [['quinoa', 190], ['schwarz', 360], ['mais', 110], ['paprika', 230], ['avocado', 230]],
     bas: [['olivenoel', 25], ['essig', 1.5], ['kreuzkuemmel', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -569,21 +609,23 @@ const RECIPES = [
     v: {'k':'bowl','base':'quinoa','items':['schwarz','mais','paprika','avocado']}
   },
   {
-    id: 'k3', cat: 'kalt', t: 'Eiersalat-Brote mit Gurke', d: 'Cremiger Eiersalat mit Joghurtalternative statt Mayo.', min: 20, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    ing: [['ei', 5], ['sojajoghurt', 110], ['vkbrot', 300], ['gurke', 110], ['fruehl', 25]],
+    id: 'k3', cat: 'kalt', t: 'Eiersalat-Brote mit Gurke', d: 'Cremiger Eiersalat mit Joghurt statt Mayo.', min: 20, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { ei: ['kicher', 300], joghurt: 'sojajoghurt' },
+    ing: [['ei', 5], ['joghurt', 110], ['vkbrot', 300], ['gurke', 110], ['fruehl', 25]],
     bas: [['senf', 1], ['salz', 1], ['pfeffer', 1], ['paprikapulver', 1]],
     st: [
-      'Eier in kochendes Wasser legen und 10 Minuten hart kochen. Kalt abschrecken und abkühlen lassen.',
+      '[Eier in kochendes Wasser legen und 10 Minuten hart kochen. Kalt abschrecken und abkühlen lassen.|Kichererbsen abspülen und gut abtropfen lassen.]',
       'Inzwischen Gurke in dünne Scheiben und Frühlingszwiebeln in feine Ringe schneiden.',
-      'Sojajoghurt mit Senf, 1 Prise Salz und Pfeffer verrühren.',
-      'Eier pellen, klein hacken und mit den Frühlingszwiebeln unter die Joghurtcreme heben.',
-      'Brot mit Gurkenscheiben belegen und den Eiersalat daraufgeben.',
-      'Mit etwas Paprikapulver bestreuen. Eiersalat hält sich 2 Tage im Kühlschrank.'
+      '[Joghurt|Sojajoghurt] mit Senf, 1 Prise Salz und Pfeffer verrühren.',
+      '[Eier pellen, klein hacken|Kichererbsen mit einer Gabel grob zerdrücken] und mit den Frühlingszwiebeln unter die Joghurtcreme heben.',
+      'Brot mit Gurkenscheiben belegen und den [Eiersalat|Kichererbsen-Salat] daraufgeben.',
+      'Mit etwas Paprikapulver bestreuen. Der Salat hält sich 2 Tage im Kühlschrank.'
     ],
     v: {'k':'bread','top':'#f6e7a0','items':['ei','fruehl'],'under':'gurke'}
   },
   {
     id: 'k4', cat: 'kalt', t: 'Linsensalat mit Paprika und Spinat', d: 'Eisenreiche Linsen treffen Vitamin-C-reiche Paprika.', min: 15, lvl: 'leicht', srv: 3, p: 'linsen', kid: 1, prep: 1, sea: ['all'],
+    ex: 'zerbröselter Feta oder ein hart gekochtes Ei',
     ing: [['linsendose', 400], ['paprika', 230], ['gurke', 150], ['spinat', 75], ['vkbrot', 230]],
     bas: [['olivenoel', 25], ['essig', 1.5], ['senf', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -598,6 +640,7 @@ const RECIPES = [
   },
   {
     id: 'k5', cat: 'kalt', t: 'Kalter Sesam-Nudelsalat mit Tofu', d: 'Perfekt zum Vorbereiten – schmeckt am nächsten Tag noch besser.', min: 25, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein hart gekochtes Ei',
     ing: [['nudeln', 230], ['tofu', 230], ['brokkoli', 230], ['moehre', 150], ['tahin', 45]],
     bas: [['sojasauce', 1.5], ['essig', 1], ['rapsoel', 10], ['ingwer', 4]],
     st: [
@@ -612,6 +655,7 @@ const RECIPES = [
   },
   {
     id: 'k6', cat: 'kalt', t: 'Couscous-Salat mit Kichererbsen und Zitrone', d: 'Frisch, zitronig und in 15 Minuten fertig.', min: 15, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 1, sea: ['fruehling','sommer'],
+    ex: 'zerbröselter Feta',
     ing: [['couscous', 190], ['kicher', 180], ['gurke', 150], ['tomate', 230], ['zitrone', 30]],
     bas: [['olivenoel', 25], ['kreuzkuemmel', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -625,6 +669,7 @@ const RECIPES = [
   },
   {
     id: 'k7', cat: 'kalt', t: 'Weiße-Bohnen-Aufstrich mit Rohkost', d: 'Selbstgemachter Aufstrich mit Sesammus – liefert Eiweiß und Calcium.', min: 15, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein hart gekochtes Ei',
     ing: [['weiss', 180], ['tahin', 25], ['vkbrot', 300], ['moehre', 150], ['paprika', 150]],
     bas: [['olivenoel', 10], ['knoblauch', 0.5], ['paprikapulver', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -639,32 +684,35 @@ const RECIPES = [
   },
   {
     id: 'k8', cat: 'kalt', t: 'Hirse-Bowl mit Räuchertofu und Knoblauch-Dip', d: 'Herzhafte Bowl mit knusprigen Tofuwürfeln und frischem Gemüse.', min: 25, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 1, sea: ['all'],
-    ing: [['hirse', 150], ['raeuchertofu', 150], ['gurke', 150], ['moehre', 150], ['sojajoghurt', 150]],
+    sw: { joghurt: 'sojajoghurt' },
+    ing: [['hirse', 150], ['raeuchertofu', 150], ['gurke', 150], ['moehre', 150], ['joghurt', 150]],
     bas: [['rapsoel', 10], ['bruehe', 1], ['knoblauch', 0.5], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Hirse heiß abspülen, mit {300 ml} Wasser und Brühpulver aufkochen und 10 Minuten zugedeckt garen. 5 Minuten quellen und dann abkühlen lassen.',
       'Räuchertofu würfeln und im Öl 5 Minuten knusprig braten.',
       'Gurke würfeln, Möhren grob raspeln.',
-      'Sojajoghurt mit fein geriebenem Knoblauch, Salz und Pfeffer verrühren.',
+      '[Joghurt|Sojajoghurt] mit fein geriebenem Knoblauch, Salz und Pfeffer verrühren.',
       'Hirse in Schalen verteilen, Gemüse und Tofu daraufgeben und mit dem Dip servieren.'
     ],
     v: {'k':'bowl','base':'hirse','dip':'#f7f2e6','items':['raeuchertofu','gurke','moehre']}
   },
   {
     id: 'k9', cat: 'kalt', t: 'Kartoffelsalat mit Ei und Joghurt-Dressing', d: 'Leichter Kartoffelsalat ganz ohne Mayonnaise.', min: 30, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 1, sea: ['fruehling','sommer'],
-    ing: [['kartoffel', 600], ['ei', 3], ['sojajoghurt', 150], ['gurke', 150], ['fruehl', 30]],
+    sw: { ei: ['kicher', 180], joghurt: 'sojajoghurt' },
+    ing: [['kartoffel', 600], ['ei', 3], ['joghurt', 150], ['gurke', 150], ['fruehl', 30]],
     bas: [['senf', 1], ['essig', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
-      'Kartoffeln mit Schale in Salzwasser ca. 20 Minuten garen. Die Eier in den letzten 10 Minuten mitkochen.',
-      'Kartoffeln und Eier abgießen, kalt abschrecken und kurz abkühlen lassen.',
-      'Inzwischen Sojajoghurt mit Senf, Essig, Salz und Pfeffer verrühren. Gurke in dünne Scheiben, Frühlingszwiebeln in Ringe schneiden.',
-      'Kartoffeln pellen und in Scheiben schneiden. Eier pellen und würfeln.',
+      'Kartoffeln mit Schale in Salzwasser ca. 20 Minuten garen. [Die Eier in den letzten 10 Minuten mitkochen.|Kichererbsen abspülen und abtropfen lassen.]',
+      'Kartoffeln [und Eier |]abgießen, kalt abschrecken und kurz abkühlen lassen.',
+      'Inzwischen [Joghurt|Sojajoghurt] mit Senf, Essig, Salz und Pfeffer verrühren. Gurke in dünne Scheiben, Frühlingszwiebeln in Ringe schneiden.',
+      'Kartoffeln pellen und in Scheiben schneiden.[ Eier pellen und würfeln.|]',
       'Alles vorsichtig mit dem Dressing mischen.'
     ],
     v: {'k':'salad','items':['kartoffel','ei','gurke','fruehl'],'drz':'#f7f2e6'}
   },
   {
     id: 'k10', cat: 'kalt', t: 'Bohnen-Wraps mit Avocado-Creme', d: 'Cremige Avocado, Bohnen und Tomaten – schnell gerollt.', min: 15, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 0, sea: ['all'],
+    ex: 'etwas geriebener Käse',
     ing: [['wraps', 5], ['avocado', 200], ['kidney', 240], ['tomate', 150], ['salat', 60]],
     bas: [['kreuzkuemmel', 0.5], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -677,20 +725,22 @@ const RECIPES = [
     v: {'k':'wraps','items':['kidney','tomate','avocado']}
   },
   {
-    id: 'k11', cat: 'kalt', t: 'Eiersalat-Wraps mit Gurke', d: 'Eiersalat mit Joghurtalternative statt Mayo – im Wrap zum Mitnehmen.', min: 20, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    ing: [['wraps', 5], ['ei', 5], ['sojajoghurt', 100], ['gurke', 150], ['salat', 60]],
+    id: 'k11', cat: 'kalt', t: 'Eiersalat-Wraps mit Gurke', d: 'Eiersalat mit Joghurt statt Mayo – im Wrap zum Mitnehmen.', min: 20, lvl: 'leicht', srv: 3, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { ei: ['kicher', 300], joghurt: 'sojajoghurt' },
+    ing: [['wraps', 5], ['ei', 5], ['joghurt', 100], ['gurke', 150], ['salat', 60]],
     bas: [['senf', 1], ['paprikapulver', 0.5], ['salz', 1], ['pfeffer', 1]],
     st: [
-      'Eier 10 Minuten hart kochen, kalt abschrecken und pellen.',
-      'Eier fein hacken und mit Sojajoghurt, Senf, Salz und Pfeffer verrühren.',
+      '[Eier 10 Minuten hart kochen, kalt abschrecken und pellen.|Kichererbsen abspülen und gut abtropfen lassen.]',
+      '[Eier fein hacken und mit Joghurt|Kichererbsen grob zerdrücken und mit Sojajoghurt], Senf, Salz und Pfeffer verrühren.',
       'Gurke in dünne Stifte schneiden, Salat waschen.',
-      'Wraps mit Salat belegen, Eiersalat und Gurke daraufgeben.',
+      'Wraps mit Salat belegen, [Eiersalat|Kichererbsen-Salat] und Gurke daraufgeben.',
       'Fest aufrollen und halbieren.'
     ],
     v: {'k':'wraps','items':['ei','gurke','salat']}
   },
   {
     id: 'k12', cat: 'kalt', t: 'Asiatischer Nudelsalat mit Edamame', d: 'Nussige Soße, knackiges Gemüse und eiweißreiche Edamame.', min: 20, lvl: 'leicht', srv: 3, p: 'soja', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein hart gekochtes Ei',
     ing: [['mie', 200], ['edamame', 200], ['moehre', 150], ['gurke', 150], ['erdnussmus', 40]],
     bas: [['sojasauce', 1.5], ['essig', 1], ['rapsoel', 10], ['ingwer', 5]],
     st: [
@@ -704,6 +754,7 @@ const RECIPES = [
   },
   {
     id: 'k13', cat: 'kalt', t: 'Italienischer Nudelsalat mit weißen Bohnen', d: 'Bunter Sommer-Nudelsalat mit Kräuter-Dressing.', min: 25, lvl: 'leicht', srv: 3, p: 'bohnen', kid: 1, prep: 1, sea: ['fruehling','sommer'],
+    ex: 'Mozzarella in kleinen Würfeln',
     ing: [['nudeln', 250], ['weiss', 240], ['tomate', 200], ['gurke', 150], ['paprika', 150]],
     bas: [['olivenoel', 30], ['essig', 2], ['oregano', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -716,12 +767,13 @@ const RECIPES = [
     v: {'k':'pasta','sauce':'#f0e2c0','items':['weiss','tomate','gurke','paprika']}
   },
   {
-    id: 'k14', cat: 'kalt', t: 'Kichererbsen-Salat-Brote', d: 'Zerdrückte Kichererbsen mit Joghurtalternative – herzhaft wie Thunfischsalat.', min: 15, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 1, sea: ['all'],
-    ing: [['kicher', 240], ['sojajoghurt', 100], ['vkbrot', 300], ['gurke', 150], ['mais', 70]],
+    id: 'k14', cat: 'kalt', t: 'Kichererbsen-Salat-Brote', d: 'Zerdrückte Kichererbsen mit Joghurt – herzhaft wie Thunfischsalat.', min: 15, lvl: 'leicht', srv: 3, p: 'kichererbsen', kid: 1, prep: 1, sea: ['all'],
+    sw: { joghurt: 'sojajoghurt' },
+    ing: [['kicher', 240], ['joghurt', 100], ['vkbrot', 300], ['gurke', 150], ['mais', 70]],
     bas: [['senf', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
       'Kichererbsen abspülen, abtropfen lassen und mit einer Gabel grob zerdrücken.',
-      'Sojajoghurt, Senf, Salz und Pfeffer unterrühren.',
+      '[Joghurt|Sojajoghurt], Senf, Salz und Pfeffer unterrühren.',
       'Gurke fein würfeln, Mais abtropfen lassen und beides unterheben.',
       'Brot mit dem Kichererbsen-Salat bestreichen und servieren.'
     ],
@@ -729,11 +781,12 @@ const RECIPES = [
   },
   {
     id: 'k15', cat: 'kalt', t: 'Räuchertofu-Aufstrich-Brote mit Radieschen', d: 'Würziger Aufstrich aus Räuchertofu – hält 3 Tage im Kühlschrank.', min: 15, lvl: 'leicht', srv: 3, p: 'tofu', kid: 1, prep: 1, sea: ['all'],
-    ing: [['raeuchertofu', 150], ['sojajoghurt', 80], ['vkbrot', 300], ['radieschen', 150], ['fruehl', 20]],
+    sw: { joghurt: 'sojajoghurt' },
+    ing: [['raeuchertofu', 150], ['joghurt', 80], ['vkbrot', 300], ['radieschen', 150], ['fruehl', 20]],
     bas: [['tomatenmark', 1], ['paprikapulver', 0.5], ['pfeffer', 1]],
     st: [
       'Räuchertofu grob zerbröseln.',
-      'Mit Sojajoghurt, Tomatenmark und Paprikapulver fein pürieren.',
+      'Mit [Joghurt|Sojajoghurt], Tomatenmark und Paprikapulver fein pürieren.',
       'Radieschen in dünne Scheiben, Frühlingszwiebeln in feine Ringe schneiden.',
       'Brot mit dem Aufstrich bestreichen und mit Radieschen und Frühlingszwiebeln belegen.',
       'Für das Kind die Radieschen sehr dünn hobeln oder weglassen.'
@@ -742,6 +795,7 @@ const RECIPES = [
   },
   {
     id: 'k16', cat: 'kalt', t: 'Rote-Bete-Linsen-Salat mit Apfel', d: 'Fruchtig-erdiger Wintersalat mit viel Eisen.', min: 15, lvl: 'leicht', srv: 3, p: 'linsen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    ex: 'zerbröselter Feta',
     ing: [['rotebete', 250], ['linsendose', 265], ['apfel', 150], ['salat', 60], ['vkbrot', 200]],
     bas: [['olivenoel', 25], ['essig', 2], ['senf', 1], ['salz', 1], ['pfeffer', 1]],
     st: [
@@ -757,10 +811,11 @@ const RECIPES = [
   // ---------- Kita-Vesperbox (1 Box = 1 Kind, 3 Snacks, ohne Dip) ----------
   {
     id: 'v1', cat: 'kita', t: 'Vesperbox: Eierkuchen-Röllchen, Gurke & Cracker', d: 'Kleine Eierkuchen zum Aufrollen, dazu Gurke und Cracker.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    ing: [['mehl', 30], ['ei', 1], ['haferdrink', 60], ['gurke', 60], ['cracker', 15]],
+    sw: { ei: ['kichermehl', 10], milch: ['haferdrink', 75] },
+    ing: [['mehl', 30], ['ei', 1], ['milch', 60], ['gurke', 60], ['cracker', 15]],
     bas: [['rapsoel', 5]],
     st: [
-      'Mehl, Ei und Haferdrink glatt rühren.',
+      '[Mehl, Ei und Milch glatt rühren.|Mehl, Kichererbsenmehl und Haferdrink glatt rühren und 5 Minuten quellen lassen.]',
       'Wenig Öl in einer beschichteten Pfanne erhitzen und 2 kleine Eierkuchen pro Seite 2 Minuten durchbacken.',
       'Abkühlen lassen, aufrollen und in Röllchen schneiden.',
       'Gurke in dünne Sticks schneiden.',
@@ -779,16 +834,17 @@ const RECIPES = [
       'Apfel entkernen und in hauchdünne Spalten schneiden.',
       'Alles in die Fächer der Box legen.'
     ],
-    safe: ['Apfel hauchdünn schneiden – rohe Apfelstücke sind hart.','Fertig-Hummus enthält Sesam.'],
+    safe: ['Apfel hauchdünn schneiden – rohe Apfelstücke sind hart.'],
     v: {'k':'box','c':['roll:#e3c58f','paprika','apfel']}
   },
   {
     id: 'v3', cat: 'kita', t: 'Vesperbox: Ei, Brotwürfel & Kirschtomaten', d: 'Hart gekochtes Ei, Butterbrot-Würfel und geviertelte Tomaten.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'ei', kid: 1, prep: 0, sea: ['all'],
-    ing: [['ei', 1], ['vkbrot', 40], ['margarine', 5], ['kirschtomaten', 50]],
+    sw: { ei: ['kicher', 40], butter: 'margarine' },
+    ing: [['ei', 1], ['vkbrot', 40], ['butter', 5], ['kirschtomaten', 50]],
     bas: [],
     st: [
-      'Ei 10 Minuten hart kochen, abschrecken, pellen und längs vierteln.',
-      'Brot dünn mit Margarine bestreichen und in kleine Würfel schneiden.',
+      '[Ei 10 Minuten hart kochen, abschrecken, pellen und längs vierteln.|Kichererbsen mit einer Gabel fein zerdrücken, mit 1 TL Haferflocken verkneten, 4 kleine Taler formen und in wenig Öl pro Seite 3 Minuten braten. Abkühlen lassen.]',
+      'Brot dünn mit [Butter|Margarine] bestreichen und in kleine Würfel schneiden.',
       'Kirschtomaten längs vierteln.',
       'Alles in die Fächer der Box legen.'
     ],
@@ -810,6 +866,7 @@ const RECIPES = [
   },
   {
     id: 'v5', cat: 'kita', t: 'Vesperbox: Linsen-Bällchen, Gurke & Trauben', d: 'Weiche Bällchen aus roten Linsen – eisenreich und kalt lecker.', min: 25, lvl: 'mittel', srv: 1, y: '1 Vesperbox', p: 'linsen', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein paar kleine Mozzarella-Würfel',
     ing: [['linsenrot', 25], ['hafer', 10], ['gurke', 50], ['trauben', 60]],
     bas: [['tomatenmark', 0.25], ['rapsoel', 5]],
     st: [
@@ -824,24 +881,26 @@ const RECIPES = [
   },
   {
     id: 'v6', cat: 'kita', t: 'Vesperbox: Gemüse-Ei-Muffin, Paprika & Banane', d: 'Mini-Muffins mit Zucchini – perfektes Fingerfood.', min: 25, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { ei: ['kichermehl', 25] },
     ing: [['ei', 1], ['zucchini', 30], ['hafer', 10], ['paprika', 40], ['banane', 60]],
     bas: [['rapsoel', 5]],
     st: [
       'Ofen auf 180 °C (Umluft 160 °C) vorheizen und 2 Mulden einer Muffinform fetten.',
-      'Zucchini fein raspeln, ausdrücken und mit Ei und Haferflocken verrühren.',
-      'In die Mulden füllen und 18 Minuten backen, bis die Muffins ganz durchgestockt sind.',
+      'Zucchini fein raspeln, ausdrücken und mit [Ei und Haferflocken|Kichererbsenmehl, Haferflocken und 3 EL Wasser] verrühren.',
+      'In die Mulden füllen und 18 Minuten backen, bis die Muffins ganz durchgebacken sind.',
       'Paprika in dünne Streifen, Banane in Scheiben schneiden.',
       'Abgekühlte Muffins mit Paprika und Banane in die Box legen.'
     ],
-    safe: ['Ei vollständig durchbacken.','Tipp: gleich 12 Muffins backen und einfrieren.'],
+    safe: ['Muffins vollständig durchbacken.','Tipp: gleich 12 Muffins backen und einfrieren.'],
     v: {'k':'box','c':['muffin','paprika','banane']}
   },
   {
-    id: 'v7', cat: 'kita', t: 'Vesperbox: Frischkäse-Brot, Gurke & Birne', d: 'Brotquadrate mit pflanzlicher Frischkäse-Alternative.', min: 5, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'getreide', kid: 1, prep: 0, sea: ['all'],
-    ing: [['vkbrot', 40], ['frischkaese', 15], ['gurke', 50], ['birne', 60]],
+    id: 'v7', cat: 'kita', t: 'Vesperbox: Frischkäse-Brot, Gurke & Birne', d: 'Brotquadrate mit Frischkäse.', min: 5, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'getreide', kid: 1, prep: 0, sea: ['all'],
+    sw: { frischk: 'frischkaese' },
+    ing: [['vkbrot', 40], ['frischk', 15], ['gurke', 50], ['birne', 60]],
     bas: [],
     st: [
-      'Brot mit der Frischkäse-Alternative bestreichen und in kleine Quadrate schneiden.',
+      'Brot mit [dem Frischkäse|der Frischkäse-Alternative] bestreichen und in kleine Quadrate schneiden.',
       'Gurke in dünne Sticks schneiden.',
       'Birne entkernen und in dünne Spalten schneiden.',
       'Alles in die Fächer der Box legen.'
@@ -851,6 +910,7 @@ const RECIPES = [
   },
   {
     id: 'v8', cat: 'kita', t: 'Vesperbox: Hirse-Möhren-Taler, Mandarine & Cracker', d: 'Goldene Taler aus Hirse – liefern Eisen, die Mandarine Vitamin C.', min: 25, lvl: 'mittel', srv: 1, y: '1 Vesperbox', p: 'getreide', kid: 1, prep: 1, sea: ['herbst','winter'],
+    ex: 'ein Klecks Naturjoghurt zum Dippen',
     ing: [['hirse', 25], ['moehre', 30], ['hafer', 10], ['mandarine', 60], ['cracker', 10]],
     bas: [['rapsoel', 5]],
     st: [
@@ -864,11 +924,12 @@ const RECIPES = [
     v: {'k':'box','c':['taler:#f0b04a','mandarine','cracker']}
   },
   {
-    id: 'v9', cat: 'kita', t: 'Vesperbox: Bananen-Pfannkuchen, Heidelbeeren & Gurke', d: 'Mini-Pfannkuchen aus Banane, Ei und Hafer.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'ei', kid: 1, prep: 1, sea: ['sommer','herbst'],
+    id: 'v9', cat: 'kita', t: 'Vesperbox: Bananen-Pfannkuchen, Heidelbeeren & Gurke', d: 'Mini-Pfannkuchen aus Banane und Hafer.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'ei', kid: 1, prep: 1, sea: ['sommer','herbst'],
+    sw: { ei: ['mehl', 20] },
     ing: [['banane', 50], ['ei', 1], ['hafer', 15], ['heidelbeeren', 40], ['gurke', 50]],
     bas: [['rapsoel', 5]],
     st: [
-      'Banane zerdrücken und mit Ei und Haferflocken verrühren.',
+      'Banane zerdrücken und mit [Ei und Haferflocken|Mehl, Haferflocken und 2 EL Wasser] verrühren.',
       'In wenig Öl 3 kleine Pfannkuchen pro Seite 2 Minuten durchbacken.',
       'Heidelbeeren halbieren, Gurke in Sticks schneiden.',
       'Abgekühlte Pfannkuchen mit Heidelbeeren und Gurke in die Box legen.'
@@ -878,20 +939,22 @@ const RECIPES = [
   },
   {
     id: 'v10', cat: 'kita', t: 'Vesperbox: Rührei-Wrap, Tomaten & Apfel', d: 'Wrap mit Rührei, in Scheiben geschnitten.', min: 10, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'ei', kid: 1, prep: 0, sea: ['all'],
+    sw: { ei: ['kichermehl', 25] },
     ing: [['wraps', 1], ['ei', 1], ['kirschtomaten', 40], ['apfel', 60]],
     bas: [['rapsoel', 5]],
     st: [
-      'Ei verquirlen und in wenig Öl unter Rühren vollständig stocken lassen.',
-      'Rührei auf dem Wrap verteilen, fest aufrollen und in Scheiben schneiden.',
+      '[Ei verquirlen und in wenig Öl unter Rühren vollständig stocken lassen.|Kichererbsenmehl mit 4 EL Wasser glatt rühren, in wenig Öl 3 Minuten stocken lassen, in Stücke teilen und 3 Minuten fertig braten.]',
+      '[Rührei|Kichererbsen-Rührei] auf dem Wrap verteilen, fest aufrollen und in Scheiben schneiden.',
       'Kirschtomaten längs vierteln.',
       'Apfel in hauchdünne Spalten schneiden.',
       'Alles in die Fächer der Box legen.'
     ],
-    safe: ['Rührei ganz durchgaren.','Kirschtomaten längs vierteln.'],
+    safe: ['Füllung ganz durchgaren.','Kirschtomaten längs vierteln.'],
     v: {'k':'box','c':['roll:#f6d55c','kirschtomaten','apfel']}
   },
   {
     id: 'v11', cat: 'kita', t: 'Vesperbox: Edamame, Cracker & Kiwi', d: 'Grüne Sojabohnen als Eiweiß-Snack, dazu Cracker und Kiwi.', min: 10, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'soja', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein paar kleine Mozzarella-Würfel',
     ing: [['edamame', 40], ['cracker', 15], ['kiwi', 50]],
     bas: [],
     st: [
@@ -904,6 +967,7 @@ const RECIPES = [
   },
   {
     id: 'v12', cat: 'kita', t: 'Vesperbox: Hummus-Brot, Möhren & Birne', d: 'Brotquadrate mit Hummus, weich gedünstete Möhren und Birne.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'kichererbsen', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein hart gekochtes Ei in Achteln',
     ing: [['vkbrot', 40], ['hummus', 20], ['moehre', 60], ['birne', 60]],
     bas: [],
     st: [
@@ -930,6 +994,7 @@ const RECIPES = [
   },
   {
     id: 'v14', cat: 'kita', t: 'Vesperbox: Erbsen-Nudeln, Paprika & Banane', d: 'Kleine Portion Nudeln mit Erbsen zum Pieksen.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'erbsen', kid: 1, prep: 1, sea: ['all'],
+    ex: 'ein paar kleine Mozzarella-Würfel',
     ing: [['nudeln', 30], ['erbsen', 30], ['paprika', 40], ['banane', 60]],
     bas: [['olivenoel', 5]],
     st: [
@@ -943,11 +1008,12 @@ const RECIPES = [
   },
   {
     id: 'v15', cat: 'kita', t: 'Vesperbox: Zucchini-Waffel, Apfel & Gurke', d: 'Herzhafte Waffel mit Gemüse – lässt sich gut in Stücke teilen.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { ei: ['kichermehl', 15] },
     ing: [['mehl', 25], ['ei', 1], ['zucchini', 30], ['apfel', 60], ['gurke', 50]],
     bas: [['rapsoel', 5], ['backpulver', 0.25]],
     st: [
       'Zucchini fein raspeln und gut ausdrücken.',
-      'Mit Mehl, Ei, Backpulver und 2 EL Wasser verrühren.',
+      'Mit Mehl, [Ei, Backpulver und 2 EL|Kichererbsenmehl, Backpulver und 5 EL] Wasser verrühren.',
       'Im Waffeleisen 1–2 Waffeln 4 Minuten durchbacken (oder als kleine Taler in der Pfanne).',
       'Apfel hauchdünn schneiden, Gurke in Sticks schneiden.',
       'Abgekühlte Waffel in Stücke teilen und alles in die Box legen.'
@@ -956,29 +1022,31 @@ const RECIPES = [
     v: {'k':'box','c':['waffle','apfel','gurke']}
   },
   {
-    id: 'v16', cat: 'kita', t: 'Vesperbox: Quesadilla-Ecken, Gurke & Mandarine', d: 'Wrap mit zerdrückten Bohnen und Mais, knusprig gebraten.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'bohnen', kid: 1, prep: 1, sea: ['herbst','winter'],
-    ing: [['wraps', 1], ['kidney', 30], ['mais', 20], ['gurke', 50], ['mandarine', 60]],
+    id: 'v16', cat: 'kita', t: 'Vesperbox: Quesadilla-Ecken, Gurke & Mandarine', d: 'Wrap mit zerdrückten Bohnen und mildem Käse, knusprig gebraten.', min: 15, lvl: 'leicht', srv: 1, y: '1 Vesperbox', p: 'bohnen', kid: 1, prep: 1, sea: ['herbst','winter'],
+    sw: { kaese: ['mais', 20] },
+    ing: [['wraps', 1], ['kidney', 30], ['kaese', 15], ['gurke', 50], ['mandarine', 60]],
     bas: [],
     st: [
-      'Bohnen fein zerdrücken, mit dem Mais mischen und auf eine Hälfte des Wraps streichen.',
+      'Bohnen fein zerdrücken, mit dem [Käse|Mais] mischen und auf eine Hälfte des Wraps streichen.',
       'Wrap zuklappen und in einer Pfanne ohne Fett pro Seite 2 Minuten knusprig braten.',
       'Abkühlen lassen und in kleine Ecken schneiden.',
       'Gurke in Sticks schneiden, Mandarine in Spalten teilen.',
       'Alles in die Fächer der Box legen.'
     ],
-    safe: ['Bohnen fein zerdrücken, Mais nur in kleiner Menge.'],
+    safe: ['Bohnen fein zerdrücken. Jungen, milden Käse nehmen – er ist weniger salzig.'],
     v: {'k':'box','c':['wedge','gurke','mandarine']}
   },
 
   // ---------- Süßes mit wenig Zucker (3 Portionen) ----------
   {
     id: 's1', cat: 'suess', t: 'Bananen-Hafer-Muffins mit Beeren', d: 'Süß nur durch reife Bananen – ideal auch für die Brotdose.', min: 30, lvl: 'leicht', srv: 3, y: 'ca. 9 Muffins', p: null, kid: 1, prep: 1, sea: ['all'],
-    ing: [['banane', 270], ['hafer', 110], ['mehl', 75], ['haferdrink', 110], ['beeren', 75]],
+    sw: { milch: 'haferdrink' },
+    ing: [['banane', 270], ['hafer', 110], ['mehl', 75], ['milch', 110], ['beeren', 75]],
     bas: [['rapsoel', 40], ['backpulver', 1.5], ['zimt', 1]],
     st: [
       'Ofen auf 180 °C (Umluft 160 °C) vorheizen. Muffinform mit Papierförmchen auslegen.',
       'Bananen in einer Schüssel mit einer Gabel fein zerdrücken.',
-      'Haferdrink und Öl unterrühren.',
+      '[Milch|Haferdrink] und Öl unterrühren.',
       'Haferflocken, Mehl, Backpulver und Zimt mischen und nur kurz unter die Bananenmasse rühren.',
       'Gefrorene Beeren vorsichtig unterheben und den Teig auf 9 Förmchen verteilen.',
       '20 Minuten backen, bis ein Holzstäbchen sauber herauskommt.'
@@ -986,11 +1054,12 @@ const RECIPES = [
     v: {'k':'muffins','items':['beeren']}
   },
   {
-    id: 's2', cat: 'suess', t: 'Apfel-Zimt-Porridge mit Beeren', d: 'Wärmendes Frühstück mit Calcium aus dem Sojadrink.', min: 10, lvl: 'leicht', srv: 3, p: 'soja', kid: 1, prep: 0, sea: ['herbst','winter'],
-    ing: [['hafer', 120], ['sojadrink', 450], ['apfel', 230], ['beeren', 110], ['mandelmus', 25]],
+    id: 's2', cat: 'suess', t: 'Apfel-Zimt-Porridge mit Beeren', d: 'Wärmendes Frühstück mit Calcium aus der Milch.', min: 10, lvl: 'leicht', srv: 3, p: 'milch', kid: 1, prep: 0, sea: ['herbst','winter'],
+    sw: { milch: 'sojadrink' },
+    ing: [['hafer', 120], ['milch', 450], ['apfel', 230], ['beeren', 110], ['mandelmus', 25]],
     bas: [['zimt', 1]],
     st: [
-      'Haferflocken mit dem Sojadrink in einem Topf aufkochen.',
+      'Haferflocken mit [der Milch|dem Sojadrink] in einem Topf aufkochen.',
       'Apfel waschen, entkernen und fein reiben.',
       'Apfel und Zimt unterrühren und bei kleiner Hitze 4 Minuten quellen lassen, dabei umrühren.',
       'Beeren in einem kleinen Topf oder in der Mikrowelle auftauen.',
@@ -1000,11 +1069,12 @@ const RECIPES = [
   },
   {
     id: 's3', cat: 'suess', t: 'Bananen-Pancakes mit warmen Beeren', d: 'Kleine, fluffige Pancakes ohne Zucker.', min: 20, lvl: 'leicht', srv: 3, y: 'ca. 12 kleine Pancakes', p: 'ei', kid: 1, prep: 0, sea: ['all'],
-    ing: [['banane', 180], ['ei', 2], ['hafer', 75], ['haferdrink', 60], ['beeren', 110]],
+    sw: { ei: ['leinsamen', 15], milch: ['haferdrink', 120] },
+    ing: [['banane', 180], ['ei', 2], ['hafer', 75], ['milch', 60], ['beeren', 110]],
     bas: [['rapsoel', 10], ['zimt', 0.5], ['backpulver', 0.5]],
     st: [
       'Bananen mit einer Gabel fein zerdrücken.',
-      'Eier, Haferdrink, Haferflocken, Backpulver und Zimt unterrühren. 5 Minuten quellen lassen.',
+      '[Eier, Milch|Leinsamen, Haferdrink], Haferflocken, Backpulver und Zimt unterrühren. [5|10] Minuten quellen lassen.',
       'Wenig Öl in einer beschichteten Pfanne erhitzen.',
       'Je 1 EL Teig als kleinen Pancake in die Pfanne geben und pro Seite 2–3 Minuten bei mittlerer Hitze durchbacken.',
       'Beeren kurz erwärmen und zu den Pancakes servieren.'
@@ -1025,39 +1095,42 @@ const RECIPES = [
     v: {'k':'balls','col':'#6b4226'}
   },
   {
-    id: 's5', cat: 'suess', t: 'Beeren-Joghurt-Bowl mit Hafer-Crunch', d: 'Cremig, fruchtig und knusprig – mit Calcium aus der Joghurtalternative.', min: 10, lvl: 'leicht', srv: 3, p: 'soja', kid: 1, prep: 0, sea: ['all'],
-    ing: [['sojajoghurt', 380], ['beeren', 230], ['hafer', 60], ['banane', 90]],
+    id: 's5', cat: 'suess', t: 'Beeren-Joghurt-Bowl mit Hafer-Crunch', d: 'Cremig, fruchtig und knusprig – mit Calcium aus dem Joghurt.', min: 10, lvl: 'leicht', srv: 3, p: 'milch', kid: 1, prep: 0, sea: ['all'],
+    sw: { joghurt: 'sojajoghurt' },
+    ing: [['joghurt', 380], ['beeren', 230], ['hafer', 60], ['banane', 90]],
     bas: [['rapsoel', 10], ['zimt', 0.5]],
     st: [
       'Beeren auftauen lassen oder kurz in der Mikrowelle erwärmen und leicht zerdrücken.',
       'Haferflocken mit Öl und Zimt in einer Pfanne 3–4 Minuten goldbraun rösten. Abkühlen lassen.',
       'Banane in Scheiben schneiden.',
-      'Sojajoghurt auf Schalen verteilen.',
+      '[Joghurt|Sojajoghurt] auf Schalen verteilen.',
       'Beeren, Banane und Hafer-Crunch darauf verteilen.'
     ],
     v: {'k':'porridge','base':'#f7f2e6','items':['beeren','banane','hafer']}
   },
   {
     id: 's6', cat: 'suess', t: 'Apfel-Crumble ohne Zucker', d: 'Warme Äpfel unter knusprigen Hafer-Mandel-Streuseln.', min: 30, lvl: 'leicht', srv: 3, p: null, kid: 1, prep: 0, sea: ['herbst','winter'],
-    ing: [['apfel', 450], ['hafer', 90], ['mehl', 40], ['margarine', 45], ['mandeln', 30]],
+    sw: { butter: 'margarine' },
+    ing: [['apfel', 450], ['hafer', 90], ['mehl', 40], ['butter', 45], ['mandeln', 30]],
     bas: [['zimt', 1]],
     st: [
       'Ofen auf 200 °C (Umluft 180 °C) vorheizen.',
       'Äpfel entkernen, in kleine Würfel schneiden und in eine Auflaufform geben. Mit der Hälfte des Zimts mischen.',
       'Haferflocken, Mehl, gemahlene Mandeln und restlichen Zimt mischen.',
-      'Margarine in Flöckchen zugeben und mit den Fingern zu Streuseln verkneten.',
+      '[Butter|Margarine] in Flöckchen zugeben und mit den Fingern zu Streuseln verkneten.',
       'Streusel auf den Äpfeln verteilen und 20 Minuten goldbraun backen.',
-      'Lauwarm servieren – dazu passt Soja-Joghurtalternative.'
+      'Lauwarm servieren – dazu passt [Naturjoghurt|Soja-Joghurtalternative].'
     ],
     v: {'k':'crumble'}
   },
   {
     id: 's7', cat: 'suess', t: 'Hirsebrei mit Apfel und Beeren', d: 'Eisenreiche Hirse plus Vitamin C aus Beeren.', min: 25, lvl: 'leicht', srv: 3, p: null, kid: 1, prep: 1, sea: ['herbst','winter'],
-    ing: [['hirse', 120], ['haferdrink', 530], ['apfel', 150], ['beeren', 150], ['mandelmus', 25]],
+    sw: { milch: 'haferdrink' },
+    ing: [['hirse', 120], ['milch', 530], ['apfel', 150], ['beeren', 150], ['mandelmus', 25]],
     bas: [['zimt', 0.5]],
     st: [
       'Hirse in einem Sieb heiß abspülen.',
-      'Mit dem Haferdrink aufkochen und zugedeckt bei kleiner Hitze 15 Minuten quellen lassen, dabei gelegentlich umrühren.',
+      'Mit [der Milch|dem Haferdrink] aufkochen und zugedeckt bei kleiner Hitze 15 Minuten quellen lassen, dabei gelegentlich umrühren.',
       'Apfel fein reiben und mit Zimt unterrühren.',
       'Weitere 5 Minuten ziehen lassen.',
       'Mit aufgetauten Beeren und Mandelmus servieren.'
@@ -1065,12 +1138,13 @@ const RECIPES = [
     v: {'k':'porridge','base':'#f3e2a8','items':['apfel','beeren'],'drz':'#e2cba5'}
   },
   {
-    id: 's8', cat: 'suess', t: 'Schoko-Dattel-Pudding', d: 'Selbstgemachter Pudding – süß nur durch Datteln.', min: 15, lvl: 'leicht', srv: 3, p: 'soja', kid: 1, prep: 1, sea: ['all'],
-    ing: [['sojadrink', 380], ['datteln', 55], ['staerke', 25], ['kakao', 11]],
+    id: 's8', cat: 'suess', t: 'Schoko-Dattel-Pudding', d: 'Selbstgemachter Pudding – süß nur durch Datteln.', min: 15, lvl: 'leicht', srv: 3, p: 'milch', kid: 1, prep: 1, sea: ['all'],
+    sw: { milch: 'sojadrink' },
+    ing: [['milch', 380], ['datteln', 55], ['staerke', 25], ['kakao', 11]],
     bas: [],
     st: [
-      'Datteln klein schneiden und mit {300 ml} Sojadrink fein pürieren.',
-      'Stärke und Kakao mit dem restlichen Sojadrink glatt rühren.',
+      'Datteln klein schneiden und mit {300 ml} [Milch|Sojadrink] fein pürieren.',
+      'Stärke und Kakao mit [der restlichen Milch|dem restlichen Sojadrink] glatt rühren.',
       'Die Dattelmilch in einem Topf aufkochen.',
       'Stärkemischung unter Rühren einrühren und 1 Minute köcheln lassen, bis der Pudding andickt.',
       'In Schälchen füllen und abkühlen lassen.'
@@ -1079,10 +1153,11 @@ const RECIPES = [
   },
   {
     id: 's9', cat: 'suess', t: 'Apfel-Eierkuchen mit Zimt', d: 'Dünne Eierkuchen mit eingebackenen Apfelscheiben – ohne Zucker.', min: 20, lvl: 'leicht', srv: 3, y: 'ca. 6 Eierkuchen', p: 'ei', kid: 1, prep: 0, sea: ['all'],
-    ing: [['mehl', 150], ['ei', 2], ['haferdrink', 300], ['apfel', 200]],
+    sw: { ei: ['kichermehl', 30], milch: ['haferdrink', 330] },
+    ing: [['mehl', 150], ['ei', 2], ['milch', 300], ['apfel', 200]],
     bas: [['rapsoel', 15], ['zimt', 1]],
     st: [
-      'Mehl, Eier und Haferdrink zu einem glatten Teig verrühren und 5 Minuten quellen lassen.',
+      'Mehl, [Eier und Milch|Kichererbsenmehl und Haferdrink] zu einem glatten Teig verrühren und 5 Minuten quellen lassen.',
       'Apfel entkernen und in sehr dünne Scheiben schneiden.',
       'Wenig Öl in einer beschichteten Pfanne erhitzen, eine Kelle Teig verteilen und einige Apfelscheiben hineinlegen.',
       'Bei mittlerer Hitze 2–3 Minuten backen, wenden und weitere 2 Minuten durchbacken.',
@@ -1104,8 +1179,9 @@ const RECIPES = [
     v: {'k':'cookies'}
   },
   {
-    id: 's11', cat: 'suess', t: 'Beeren-Bananen-Smoothie mit Hafer', d: 'Fruchtiger Smoothie mit Calcium aus dem Haferdrink.', min: 5, lvl: 'leicht', srv: 3, p: null, kid: 1, prep: 0, sea: ['all'],
-    ing: [['beeren', 200], ['banane', 120], ['haferdrink', 450], ['hafer', 30]],
+    id: 's11', cat: 'suess', t: 'Beeren-Bananen-Smoothie mit Hafer', d: 'Fruchtiger Smoothie mit Calcium aus der Milch.', min: 5, lvl: 'leicht', srv: 3, p: null, kid: 1, prep: 0, sea: ['all'],
+    sw: { milch: 'haferdrink' },
+    ing: [['beeren', 200], ['banane', 120], ['milch', 450], ['hafer', 30]],
     bas: [],
     st: [
       'Beeren kurz antauen lassen.',
@@ -1116,11 +1192,12 @@ const RECIPES = [
     v: {'k':'pudding','col':'#b04a7a','top':'beeren'}
   },
   {
-    id: 's12', cat: 'suess', t: 'Dinkelgrießbrei mit Apfelmus', d: 'Cremiger Grießbrei mit Sojadrink – süß nur durch das Apfelmus.', min: 10, lvl: 'leicht', srv: 3, p: 'soja', kid: 1, prep: 0, sea: ['all'],
-    ing: [['griess', 75], ['sojadrink', 600], ['apfelmus', 200]],
+    id: 's12', cat: 'suess', t: 'Dinkelgrießbrei mit Apfelmus', d: 'Cremiger Grießbrei – süß nur durch das Apfelmus.', min: 10, lvl: 'leicht', srv: 3, p: 'milch', kid: 1, prep: 0, sea: ['all'],
+    sw: { milch: 'sojadrink' },
+    ing: [['griess', 75], ['milch', 600], ['apfelmus', 200]],
     bas: [['zimt', 0.5]],
     st: [
-      'Sojadrink in einem Topf aufkochen.',
+      '[Milch|Sojadrink] in einem Topf aufkochen.',
       'Grieß unter Rühren einrieseln lassen und bei kleiner Hitze 3–4 Minuten quellen lassen.',
       'Vom Herd nehmen und 5 Minuten nachquellen lassen.',
       'In Schalen füllen, Apfelmus darauf verteilen und mit Zimt bestreuen.'
@@ -1129,12 +1206,13 @@ const RECIPES = [
   },
   {
     id: 's13', cat: 'suess', t: 'Bratäpfel mit Hafer-Dattel-Füllung', d: 'Duftende Winteräpfel mit süßer Füllung aus Datteln.', min: 30, lvl: 'leicht', srv: 3, p: null, kid: 1, prep: 0, sea: ['herbst','winter'],
-    ing: [['apfel', 450], ['hafer', 40], ['datteln', 40], ['mandeln', 20], ['margarine', 15]],
+    sw: { butter: 'margarine' },
+    ing: [['apfel', 450], ['hafer', 40], ['datteln', 40], ['mandeln', 20], ['butter', 15]],
     bas: [['zimt', 1]],
     st: [
       'Ofen auf 200 °C (Umluft 180 °C) vorheizen.',
       'Äpfel waschen und das Kerngehäuse großzügig ausstechen. In eine Auflaufform setzen.',
-      'Datteln sehr klein schneiden und mit Haferflocken, gemahlenen Mandeln, Zimt und Margarine verkneten.',
+      'Datteln sehr klein schneiden und mit Haferflocken, gemahlenen Mandeln, Zimt und [Butter|Margarine] verkneten.',
       'Die Füllung in die Äpfel drücken.',
       '20–25 Minuten backen, bis die Äpfel weich sind. Lauwarm servieren.'
     ],
@@ -1142,11 +1220,12 @@ const RECIPES = [
   },
   {
     id: 's14', cat: 'suess', t: 'Kakao-Bananen-Waffeln', d: 'Schokoladig, fluffig und ohne Zucker.', min: 25, lvl: 'leicht', srv: 3, y: 'ca. 6 Waffeln', p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    ing: [['mehl', 150], ['banane', 150], ['sojadrink', 250], ['kakao', 15], ['ei', 1]],
+    sw: { ei: ['apfelmus', 60], milch: 'sojadrink' },
+    ing: [['mehl', 150], ['banane', 150], ['milch', 250], ['kakao', 15], ['ei', 1]],
     bas: [['rapsoel', 25], ['backpulver', 1]],
     st: [
       'Waffeleisen vorheizen.',
-      'Bananen fein zerdrücken und mit Ei, Sojadrink und Öl verrühren.',
+      'Bananen fein zerdrücken und mit [Ei, Milch|Apfelmus, Sojadrink] und Öl verrühren.',
       'Mehl, Kakao und Backpulver mischen und unterrühren.',
       'Waffeleisen leicht fetten und nacheinander ca. 6 Waffeln je 4 Minuten backen.',
       'Auf einem Gitter abkühlen lassen.'
@@ -1158,10 +1237,10 @@ const RECIPES = [
 /* Grundbedarf pro Woche (Frühstück, Obst, Getränke) – [Zutat, Menge, Wofür] */
 const STAPLES = [
   ['hafer', 500, 'Frühstück / Müsli'],
-  ['sojadrink', 2000, 'Frühstück, Müsli, Kakao'],
-  ['sojajoghurt', 1000, 'Frühstück, Zwischenmahlzeit'],
+  ['milch', 2000, 'Frühstück, Müsli, Kakao'],
+  ['joghurt', 1000, 'Frühstück, Zwischenmahlzeit'],
   ['vkbrot', 750, 'Frühstück, Abendbrot'],
-  ['margarine', 250, 'Brotaufstrich'],
+  ['butter', 250, 'Brotaufstrich'],
   ['banane', 1000, 'Obst für zwischendurch'],
   ['apfel', 1000, 'Obst für zwischendurch'],
   ['mandarine', 1000, 'Obst für zwischendurch'],
@@ -1171,6 +1250,8 @@ const STAPLES = [
 
 /* Tofu-Alternativen für Familienmitglieder, die keinen Tofu essen.
    Menge = pro Person (Portion). Die anderen essen das Gericht wie gewohnt mit Tofu. */
+/* Grundbedarf, wenn überall die vegane Variante gewählt ist */
+const STAPLES_VEGAN = { milch: 'sojadrink', joghurt: 'sojajoghurt', butter: 'margarine' };
 const TOFU_IDS = ['tofu', 'raeuchertofu'];
 const TOFU_DEFAULT = [
   ['kicher', 80, 'Kichererbsen abspülen, trocken tupfen und in einer kleinen Pfanne mit 1 TL Öl 5–6 Minuten knusprig braten. Statt Tofu auf den eigenen Teller geben.'],
@@ -1179,7 +1260,8 @@ const TOFU_DEFAULT = [
 const TOFU_ALT = {
   w5: [
     ['kicher', 80, 'Kichererbsen abspülen, trocken tupfen und parallel zum Tofu in einer kleinen Pfanne mit 1 TL Öl knusprig braten. Zum Schluss mit etwas Gemüse und Sesamsoße auf den eigenen Teller.'],
-    ['ei', 2, 'Eier in einer kleinen Pfanne zu Rührei braten und statt Tofu zu Gemüse, Reis und Sesamsoße essen.']
+    ['ei', 2, 'Eier in einer kleinen Pfanne zu Rührei braten und statt Tofu zu Gemüse, Reis und Sesamsoße essen.'],
+    ['halloumi', 60, 'Grillkäse in Würfel schneiden, in einer kleinen Pfanne 4 Minuten goldbraun braten und statt Tofu auf den eigenen Teller geben.']
   ],
   w9: [
     ['ei', 1, 'Ein Spiegelei braten und auf die eigene Portion Grünkohl-Kartoffel-Pfanne legen. Den Räuchertofu erst zum Schluss für die anderen untermischen.'],
@@ -1187,7 +1269,8 @@ const TOFU_ALT = {
   ],
   w16: [
     ['ei', 1, 'Ein Spiegelei braten und statt der Räuchertofu-Scheiben auf das eigene Brötchen legen.'],
-    ['champignons', 100, 'Champignons in Scheiben schneiden und in 1 TL Öl 5 Minuten kräftig anbraten – statt Tofu auf den Burger.']
+    ['champignons', 100, 'Champignons in Scheiben schneiden und in 1 TL Öl 5 Minuten kräftig anbraten – statt Tofu auf den Burger.'],
+    ['halloumi', 60, 'Grillkäse in Scheiben schneiden, pro Seite 2–3 Minuten goldbraun braten und statt Tofu auf das eigene Brötchen legen.']
   ],
   w18: [
     ['ei', 2, 'Die eigene Portion Nudeln und Gemüse vor dem Tofu in eine kleine Pfanne geben, Eier darüberschlagen und unter Rühren stocken lassen.'],
@@ -1203,11 +1286,12 @@ const TOFU_ALT = {
   ],
   k8: [
     ['kicher', 80, 'Kichererbsen trocken tupfen und in 1 TL Öl 5 Minuten knusprig rösten – statt Räuchertofu in die eigene Bowl.'],
-    ['ei', 2, 'Eier 9 Minuten hart kochen, halbieren und statt Räuchertofu in die eigene Bowl legen.']
+    ['ei', 2, 'Eier 9 Minuten hart kochen, halbieren und statt Räuchertofu in die eigene Bowl legen.'],
+    ['halloumi', 60, 'Grillkäse würfeln, 4 Minuten goldbraun braten und statt Räuchertofu in die eigene Bowl geben.']
   ],
   k15: [
-    ['kicher', 70, 'Für den eigenen Aufstrich Kichererbsen mit einer Gabel fein zerdrücken und mit 1 EL Soja-Joghurt und Frühlingszwiebeln verrühren.'],
-    ['ei', 2, 'Eier hart kochen, fein hacken und mit 1 EL Soja-Joghurt und Frühlingszwiebeln zu Eiersalat verrühren.']
+    ['kicher', 70, 'Für den eigenen Aufstrich Kichererbsen mit einer Gabel fein zerdrücken und mit 1 EL [Joghurt|Sojajoghurt] und Frühlingszwiebeln verrühren.'],
+    ['ei', 2, 'Eier hart kochen, fein hacken und mit 1 EL [Joghurt|Sojajoghurt] und Frühlingszwiebeln zu Eiersalat verrühren.']
   ]
 };
 
@@ -1220,53 +1304,54 @@ const TOFU_KITA_DEFAULT = [
 const TOFU_ALT_KITA = {
   v4: [
     ['ei', 1, '1 Ei verquirlen, in einer kleinen Pfanne mit wenig Öl als dünnes Omelett ganz durchgaren, abkühlen lassen und in fingerdicke Streifen schneiden – statt Tofu-Sticks.'],
-    ['kicher', 40, 'Kichererbsen mit einer Gabel fein zerdrücken, mit 1 TL Haferflocken verkneten, zu kleinen Sticks formen und in wenig Öl rundum 5 Minuten braten. Abkühlen lassen.']
+    ['kicher', 40, 'Kichererbsen mit einer Gabel fein zerdrücken, mit 1 TL Haferflocken verkneten, zu kleinen Sticks formen und in wenig Öl rundum 5 Minuten braten. Abkühlen lassen.'],
+    ['mozzarella', 30, 'Mozzarella in fingerdicke Sticks schneiden und statt Tofu in die Box legen.']
   ],
   v13: [
     ['kicher', 40, 'Kichererbsen mit einer Gabel fein zerdrücken, zu kleinen Nuggets formen, im Paniermehl wälzen und in Öl rundum 6 Minuten knusprig braten. Abkühlen lassen.'],
-    ['ei', 1, '1 Ei 10 Minuten hart kochen, abkühlen lassen und in Achtel schneiden – statt Tofu-Nuggets. Paniermehl wird dann nicht gebraucht.']
+    ['ei', 1, '1 Ei 10 Minuten hart kochen, abkühlen lassen und in Achtel schneiden – statt Tofu-Nuggets. Paniermehl wird dann nicht gebraucht.'],
+    ['mozzarella', 30, 'Mozzarella in kleine Würfel schneiden und statt Tofu-Nuggets in die Box legen. Paniermehl wird dann nicht gebraucht.']
   ]
 };
 
 
 /* Familienrezepte: werden beim ersten Start einmalig als EIGENE Rezepte angelegt
    (danach bearbeitbar und löschbar wie alle eigenen Rezepte). */
-/* sw: Originalzutat → milchfreie Alternative (gleiche Menge) */
 const SEED_OWN = [
   {
-    id: 'f1', own: 1, vk: 'dumplings', cat: 'suess', t: 'Birnen und Klöße', d: 'Familienrezept: süße Klöße, in Birnensud gegart. Mit milchfreier Alternative.', min: 45, lvl: 'mittel', srv: 4, p: 'ei', kid: 1, prep: 0, sea: ['herbst','winter'],
-    sw: { milch: 'sojadrink', butter: 'margarine' },
+    id: 'f1', own: 1, vk: 'dumplings', cat: 'suess', t: 'Birnen und Klöße', d: 'Familienrezept: süße Klöße, in Birnensud gegart.', min: 45, lvl: 'mittel', srv: 4, p: 'ei', kid: 1, prep: 0, sea: ['herbst','winter'],
+    sw: { milch: 'sojadrink', butter: 'margarine', ei: ['staerke', 50] },
     ing: [['birne', 1000], ['milch', 500], ['butter', 100], ['weizenmehl', 250], ['ei', 2], ['zucker', 55], ['salz', 1]],
     bas: [], fx: {}, al: [],
     st: [
       'Birnen schälen, vierteln und entkernen.',
       '1,5 l Wasser mit gut zwei Dritteln des Zuckers aufkochen, die Birnen darin 10 Minuten weich köcheln und bei kleiner Hitze warm halten.',
-      'Für die Klöße Milch mit Butter, einer Prise Salz und dem restlichen Zucker aufkochen.',
+      'Für die Klöße [Milch mit Butter|Sojadrink mit Margarine], einer Prise Salz und dem restlichen Zucker aufkochen.',
       'Mehl auf einmal hineinschütten und kräftig rühren, bis sich der Teig als Kloß vom Topfboden löst. 5 Minuten abkühlen lassen.',
-      'Die Eier nacheinander unterrühren, bis der Teig glatt glänzt.',
+      '[Die Eier nacheinander unterrühren|Die Speisestärke mit 4 EL Wasser glatt rühren und unterkneten], bis der Teig glatt glänzt.',
       'Mit zwei nassen Esslöffeln Klöße abstechen, in den leicht siedenden Birnensud geben und 10–15 Minuten garziehen lassen, bis sie oben schwimmen. Mit Birnen und etwas Sud servieren.'
     ]
   },
   {
-    id: 'f2', own: 1, vk: 'deviled', cat: 'kalt', t: 'Gefüllte Eier (Mutti)', d: 'Muttis Partyrezept mit cremiger Eigelb-Füllung. Mit milchfreier Alternative. Original: 30 Eier für etwa 10 Personen.', min: 30, lvl: 'leicht', srv: 10, p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    sw: { kondensmilch: 'sojacuisine' },
+    id: 'f2', own: 1, vk: 'deviled', cat: 'kalt', t: 'Gefüllte Eier (Mutti)', d: 'Muttis Partyrezept mit cremiger Eigelb-Füllung. Original: 30 Eier für etwa 10 Personen.', min: 30, lvl: 'leicht', srv: 10, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { kondensmilch: 'sojacuisine', ei: [['kartoffel', 1500], ['kicher', 480]] },
     ing: [['ei', 30], ['zwiebel', 40], ['kondensmilch', 30], ['rapsoel', 110], ['senf', 1.5], ['zucker', 4], ['essig', 0.3], ['salz', 3], ['pfeffer', 2]],
     bas: [], fx: {}, al: [],
     st: [
-      'Eier 12–15 Minuten hart kochen und abkühlen lassen.',
-      'Eier pellen und einen Moment in kaltes Wasser legen. Dann längs halbieren und das Eigelb herauslösen.',
-      'Eigelb fein zerdrücken. Öl, Salz, Zucker, Senf, 2–3 EL Wasser (bei 30 Eiern), Essig und die fein geriebene Zwiebel unterrühren.',
-      'Mit einem Schuss Kondensmilch cremig rühren und abschmecken.',
-      'Die Creme in die Eiweißhälften füllen oder spritzen und 3–4× Pfeffer darüberstreuen.'
+      '[Eier 12–15 Minuten hart kochen und abkühlen lassen.|Statt Eiern etwa 30 kleine Kartoffeln mit Schale 15–20 Minuten weich kochen und abkühlen lassen.]',
+      '[Eier pellen und einen Moment in kaltes Wasser legen. Dann längs halbieren und das Eigelb herauslösen.|Kartoffeln längs halbieren und mit einem Teelöffel etwas aushöhlen.]',
+      '[Eigelb fein zerdrücken.|Abgespülte Kichererbsen mit dem Ausgehöhlten fein pürieren.] Öl, Salz, Zucker, Senf, 2–3 EL Wasser (bei 30 Eiern), Essig und die fein geriebene Zwiebel unterrühren.',
+      'Mit einem Schuss [Kondensmilch|Soja-Cuisine] cremig rühren und abschmecken.',
+      'Die Creme in die [Eiweißhälften|Kartoffelhälften] füllen oder spritzen und 3–4× Pfeffer darüberstreuen.'
     ]
   },
   {
-    id: 'f3', own: 1, vk: 'angeleyes', cat: 'suess', t: 'Engelsaugen', d: 'Familienrezept: zarte Plätzchen mit Gelee-Füllung. Mit milchfreier Alternative. Ergibt etwa 30 Stück.', min: 75, lvl: 'mittel', srv: 10, p: 'sonstige', kid: 1, prep: 1, sea: ['winter'],
-    sw: { butter: 'margarine' },
+    id: 'f3', own: 1, vk: 'angeleyes', cat: 'suess', t: 'Engelsaugen', d: 'Familienrezept: zarte Plätzchen mit Gelee-Füllung. Ergibt etwa 30 Stück.', min: 75, lvl: 'mittel', srv: 10, p: 'sonstige', kid: 1, prep: 1, sea: ['winter'],
+    sw: { butter: 'margarine', ei: ['sojadrink', 30] },
     ing: [['butter', 150], ['puderzucker', 80], ['ei', 2], ['salz', 1], ['biozitrone', 1], ['weizenmehl', 240], ['konfituere', 100]],
     bas: [], fx: {}, al: [],
     st: [
-      'Butter, 70 g Puderzucker, die 2 Eigelb (das Eiweiß wird nicht gebraucht), Salz, abgeriebene Zitronenschale und Mehl mit den Knethaken zu einem glatten Teig verkneten. Mindestens ½ Stunde (besser 1–2 Stunden) kalt stellen.',
+      '[Butter|Margarine], 70 g Puderzucker, [die 2 Eigelb (das Eiweiß wird nicht gebraucht)|den Sojadrink], Salz, abgeriebene Zitronenschale und Mehl mit den Knethaken zu einem glatten Teig verkneten. Mindestens ½ Stunde (besser 1–2 Stunden) kalt stellen.',
       'Ein Backblech mit Backpapier auslegen. Den Backofen auf 180 °C Umluft (200 °C Ober-/Unterhitze) vorheizen.',
       'Aus dem Teig kleine Kugeln formen und aufs Blech setzen. Mit einem in Mehl getauchten Kochlöffelstiel Mulden hineindrücken – nicht durchbohren.',
       'Gelee oder Konfitüre glatt rühren und mit einem kleinen Löffel oder Spritzbeutel in die Mulden füllen.',
@@ -1279,22 +1364,23 @@ const SEED_OWN = [
   {
     id: 'f4', own: 1, vk: 'pancakes', img: 'fotos/f4.jpg', src: { n: 'lieblingszwei.de (LisaB)', u: 'https://www.lieblingszwei.de/schnelle-bananen-pfannkuchen/' },
     cat: 'suess', t: 'Schnelle Bananen-Pfannkuchen', d: 'Nur 3 Zutaten und kein Zucker – die reife Banane süßt allein.', min: 10, lvl: 'leicht', srv: 1, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { ei: [['haferdrink', 50], ['weizenmehl', 25]] },
     ing: [['banane', 120], ['ei', 1], ['weizenmehl', 20]],
     bas: [], fx: {}, al: [],
     st: [
-      'Die reife Banane mit einer Gabel fein zerdrücken und das Ei unterrühren.',
+      'Die reife Banane mit einer Gabel fein zerdrücken und [das Ei|den Haferdrink] unterrühren.',
       'Das Mehl dazugeben und zu einem glatten Teig verrühren.',
       'Pro Pfannkuchen 2 EL Teig in eine beschichtete Pfanne geben und bei mittlerer Hitze von beiden Seiten backen, bis sie leicht braun und innen durch sind.'
     ]
   },
   {
     id: 'f5', own: 1, vk: 'pancakes', img: 'fotos/f5.jpg', src: { n: 'familienkost.de (Jenny Böhme)', u: 'https://www.familienkost.de/rezept_pfannkuchen-grundrezept.html' },
-    cat: 'suess', t: 'Pfannkuchen (Grundrezept)', d: 'Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Mit milchfreier Alternative.', min: 15, lvl: 'leicht', srv: 4, p: 'ei', kid: 1, prep: 1, sea: ['all'],
-    sw: { milch: 'sojadrink' },
+    cat: 'suess', t: 'Pfannkuchen (Grundrezept)', d: 'Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft.', min: 15, lvl: 'leicht', srv: 4, p: 'ei', kid: 1, prep: 1, sea: ['all'],
+    sw: { milch: 'sojadrink', ei: ['staerke', 30] },
     ing: [['ei', 4], ['zucker', 40], ['milch', 500], ['salz', 1], ['weizenmehl', 250], ['backpulver', 0.5], ['rapsoel', 20]],
     bas: [], fx: {}, al: [],
     st: [
-      'Eier und Zucker schaumig schlagen, dann die Milch einrühren. Für Kleinkinder den Zucker weglassen.',
+      '[Eier und Zucker schaumig schlagen, dann die Milch einrühren.|Zucker und Speisestärke mit dem Sojadrink glatt rühren.] Für Kleinkinder den Zucker weglassen.',
       'Salz, Mehl und Backpulver zugeben und zu einem glatten Teig verrühren. Wenn Zeit ist, 30 Minuten quellen lassen.',
       'Etwas Öl in der Pfanne erhitzen, eine Kelle Teig hineingeben und durch Schwenken verteilen.',
       'Stocken lassen, wenden und die zweite Seite bei mittlerer Hitze goldbraun backen. Mit dem restlichen Teig wiederholen.'
@@ -1302,29 +1388,30 @@ const SEED_OWN = [
   },
   {
     id: 'f6', own: 1, vk: 'pancakes', img: 'fotos/f6.jpg', src: { n: 'babyled-weaning.de (Hanna Bose)', u: 'https://babyled-weaning.de/rezepte/kaiserschmarrn/' },
-    cat: 'suess', t: 'Kaiserschmarrn', d: 'Luftig und ohne zugesetzten Zucker, mit Haferdrink und Margarine. Dazu Apfelmus.', min: 20, lvl: 'leicht', srv: 2, p: 'ei', kid: 1, prep: 0, sea: ['all'],
-    ing: [['ei', 4], ['weizenmehl', 120], ['haferdrink', 250], ['margarine', 50], ['rosinen', 30], ['apfelmus', 355]],
+    cat: 'suess', t: 'Kaiserschmarrn', d: 'Luftig und ohne zugesetzten Zucker. Dazu Apfelmus.', min: 20, lvl: 'leicht', srv: 2, p: 'ei', kid: 1, prep: 0, sea: ['all'],
+    sw: { milch: 'haferdrink', butter: 'margarine', ei: [['weizenmehl', 60], ['backpulver', 2]] },
+    ing: [['ei', 4], ['weizenmehl', 120], ['milch', 250], ['butter', 50], ['rosinen', 30], ['apfelmus', 355]],
     bas: [], fx: {}, al: [],
     st: [
-      'Eier trennen.',
-      'Eigelb, Mehl und Haferdrink glatt rühren, dann die Rosinen untermischen. Für Kleinkinder die Rosinen klein hacken oder weglassen.',
-      'Eiweiß steif schlagen und zum Schluss vorsichtig unterheben.',
-      'Etwas Margarine bei mäßiger Hitze schmelzen und den Teig etwa 1,5 cm dick einfüllen. Wenn er fest wird, wenden – er darf dabei zerbrechen.',
+      '[Eier trennen.|Mehl und Backpulver mischen.]',
+      '[Eigelb, Mehl und Milch|Die Mehlmischung mit dem Haferdrink] glatt rühren, dann die Rosinen untermischen. Für Kleinkinder die Rosinen klein hacken oder weglassen.',
+      '[Eiweiß steif schlagen und zum Schluss vorsichtig unterheben.|Den Teig 5 Minuten ruhen lassen, danach nicht mehr kräftig rühren.]',
+      'Etwas [Butter|Margarine] bei mäßiger Hitze schmelzen und den Teig etwa 1,5 cm dick einfüllen. Wenn er fest wird, wenden – er darf dabei zerbrechen.',
       'Ist auch die andere Seite fest, mit dem Pfannenwender in Stücke teilen und unter Rühren weiterbraten, bis alles ganz durchgegart ist.',
       'Mit Apfelmus oder Obst servieren.'
     ]
   },
   {
     id: 'f7', own: 1, vk: 'tiramisu', img: 'fotos/f7.jpg', src: { n: 'einfachbacken.de', u: 'https://www.einfachbacken.de/rezepte/tiramisu-einfach-selbstgemacht', l: 'Zum Originalrezept (andere Mengen möglich)' },
-    sw: { mascarpone: 'frischkaese', sahne: 'schlagcreme' },
     cat: 'suess', t: 'Tiramisu', d: 'Mit Mascarpone und Sahne geschichtet, ohne rohe Eier und Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee.', min: 25, lvl: 'leicht', srv: 6, p: 'sonstige', kid: 0, prep: 1, sea: ['all'],
+    sw: { mascarpone: 'frischkaese', sahne: 'schlagcreme', loeffelbiskuit: 'vbiskuit' },
     ing: [['loeffelbiskuit', 200], ['mascarpone', 300], ['sahne', 250], ['puderzucker', 60], ['kaffee', 20], ['kakao', 10], ['himbeeren', 125]],
     bas: [], fx: {}, al: [],
     st: [
       'Aus dem Kaffee etwa 250 ml starken Kaffee kochen und abkühlen lassen.',
-      'Die gut gekühlte Sahne steif schlagen.',
-      'Mascarpone mit dem Puderzucker glatt rühren und die Sahne vorsichtig unterheben.',
-      'Die Hälfte der Löffelbiskuits kurz in den Kaffee tauchen, in eine Form legen und mit der Hälfte der Creme bestreichen. Mit dem Rest wiederholen.',
+      'Die gut gekühlte [Sahne|Schlagcreme] steif schlagen.',
+      '[Mascarpone|Die Frischkäse-Alternative] mit dem Puderzucker glatt rühren und die [Sahne|Schlagcreme] vorsichtig unterheben.',
+      'Die Hälfte der [Löffelbiskuits|veganen Biskuits] kurz in den Kaffee tauchen, in eine Form legen und mit der Hälfte der Creme bestreichen. Mit dem Rest wiederholen.',
       'Abgedeckt mindestens 4 Stunden, am besten über Nacht, kalt stellen.',
       'Vor dem Servieren mit Kakao bestäuben und mit Himbeeren anrichten. Für Kinder eine Portion mit Kakao statt Kaffee tränken.'
     ]
@@ -1332,50 +1419,28 @@ const SEED_OWN = [
   {
     id: 'f8', own: 1, vk: 'kokoswuerfel', img: 'fotos/f8.jpg', src: { n: 'lecker.de', u: 'https://www.lecker.de/zitronen-happen-im-kokosmantel-76935.html', foto: 0 },
     cat: 'suess', t: 'Zitronen-Happen im Kokosmantel', d: 'Saftige Biskuitwürfel mit Zitronenguss und Kokos. Ergibt 16 Stück (1 Portion = 1 Stück).', min: 60, lvl: 'mittel', srv: 16, p: 'ei', kid: 0, prep: 1, sea: ['all'],
-    sw: { lemoncurdb: 'lemoncurd' },
+    sw: { lemoncurdb: 'lemoncurd', ei: [['sojadrink', 180], ['rapsoel', 60], ['gfmehl', 80], ['backpulver', 1.5]] },
     ing: [['ei', 4], ['zucker', 150], ['staerke', 50], ['gfmehl', 90], ['backpulver', 0.5], ['lemoncurdb', 120], ['puderzucker', 100], ['zitrone', 60], ['kokos', 120]],
     bas: [], fx: {}, al: [],
     st: [
       'Den Ofen auf 160 °C Umluft (180 °C Ober-/Unterhitze) vorheizen und eine quadratische Form (24 × 24 cm) mit Backpapier auslegen.',
-      'Eier und Zucker etwa 5 Minuten dickcremig aufschlagen. Speisestärke, Mehl und Backpulver mischen und nur kurz unterrühren.',
-      'Den Teig in die Form füllen und 15–20 Minuten backen, bis sich die Oberfläche trocken anfühlt. Ganz auskühlen lassen.',
+      '[Eier und Zucker etwa 5 Minuten dickcremig aufschlagen.|Sojadrink, Öl und Zucker gut verrühren.] Speisestärke, Mehl und Backpulver mischen und nur kurz unterrühren.',
+      'Den Teig in die Form füllen und [15–20|20–25] Minuten backen, bis sich die Oberfläche trocken anfühlt. Ganz auskühlen lassen.',
       'Für den Guss Lemon Curd, gesiebten Puderzucker, Zitronensaft und {60 ml} Wasser glatt rühren. Kokosraspel auf einen Teller geben.',
       'Den Kuchen in 16 Quadrate schneiden. Jedes Stück mit zwei Gabeln in den Guss tauchen, in Kokosraspeln wenden und auf einem Gitter fest werden lassen.'
     ]
   }
 ];
 
-/* Stand der Rezepte vor „Original + Alternative“: [Prüfsumme aus Zutaten und Schritten, Titel, Beschreibung].
+/* Frühere Stände der eigenen Rezepte: h Prüfsummen aus Zutaten und Schritten, t Titel, d Beschreibungen.
    Unveränderte gespeicherte Rezepte werden damit einmalig aktualisiert, bearbeitete bleiben unangetastet. */
 const SEED_OLD = {
- "f1": [
-  489351807,
-  "Birnen und Klöße",
-  "Familienrezept: süße Klöße, in Birnensud gegart. Milch und Butter sind durch Sojadrink und Margarine ersetzt."
- ],
- "f2": [
-  1279449846,
-  "Gefüllte Eier (Mutti)",
-  "Muttis Partyrezept mit cremiger Eigelb-Füllung. Statt Kondensmilch kommt Soja-Cuisine hinein. Original: 30 Eier für etwa 10 Personen."
- ],
- "f3": [
-  111574609,
-  "Engelsaugen",
-  "Familienrezept: zarte Plätzchen mit Gelee-Füllung. Butter ist durch pflanzliche Margarine ersetzt. Ergibt etwa 30 Stück."
- ],
- "f5": [
-  1749178842,
-  "Pfannkuchen (Grundrezept)",
-  "Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Milch ist durch Sojadrink ersetzt."
- ],
- "f7": [
-  4052498465,
-  "Tiramisu (milchfrei)",
-  "Klassisch geschichtet, ohne rohe Eier und ohne Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee."
- ],
- "f8": [
-  2605120267,
-  "Zitronen-Happen im Kokosmantel",
-  "Saftige Biskuitwürfel mit Zitronenguss und Kokos. Ergibt 16 Stück (1 Portion = 1 Stück)."
- ]
+  f1: {"h": [489351807, 2503909111], "t": ["Birnen und Klöße"], "d": ["Familienrezept: süße Klöße, in Birnensud gegart. Milch und Butter sind durch Sojadrink und Margarine ersetzt.", "Familienrezept: süße Klöße, in Birnensud gegart. Mit milchfreier Alternative."]},
+  f2: {"h": [1279449846, 2695401924], "t": ["Gefüllte Eier (Mutti)"], "d": ["Muttis Partyrezept mit cremiger Eigelb-Füllung. Statt Kondensmilch kommt Soja-Cuisine hinein. Original: 30 Eier für etwa 10 Personen.", "Muttis Partyrezept mit cremiger Eigelb-Füllung. Mit milchfreier Alternative. Original: 30 Eier für etwa 10 Personen."]},
+  f3: {"h": [111574609, 2298238767], "t": ["Engelsaugen"], "d": ["Familienrezept: zarte Plätzchen mit Gelee-Füllung. Butter ist durch pflanzliche Margarine ersetzt. Ergibt etwa 30 Stück.", "Familienrezept: zarte Plätzchen mit Gelee-Füllung. Mit milchfreier Alternative. Ergibt etwa 30 Stück."]},
+  f4: {"h": [3702489189], "t": ["Schnelle Bananen-Pfannkuchen"], "d": ["Nur 3 Zutaten und kein Zucker – die reife Banane süßt allein."]},
+  f5: {"h": [1749178842, 841256407], "t": ["Pfannkuchen (Grundrezept)"], "d": ["Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Milch ist durch Sojadrink ersetzt.", "Einfacher Teig für 8 Pfannkuchen, süß oder herzhaft. Mit milchfreier Alternative."]},
+  f6: {"h": [1138069810], "t": ["Kaiserschmarrn"], "d": ["Luftig und ohne zugesetzten Zucker, mit Haferdrink und Margarine. Dazu Apfelmus."]},
+  f7: {"h": [4052498465, 426956846], "t": ["Tiramisu (milchfrei)", "Tiramisu"], "d": ["Klassisch geschichtet, ohne rohe Eier und ohne Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee.", "Mit Mascarpone und Sahne geschichtet, ohne rohe Eier und Alkohol. Danach 4 Stunden kühlen. Enthält Kaffee."]},
+  f8: {"h": [2605120267, 1711918739], "t": ["Zitronen-Happen im Kokosmantel"], "d": ["Saftige Biskuitwürfel mit Zitronenguss und Kokos. Ergibt 16 Stück (1 Portion = 1 Stück)."]}
 };
