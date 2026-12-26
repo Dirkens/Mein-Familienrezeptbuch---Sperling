@@ -16,7 +16,7 @@ button{cursor:pointer}
 .hidden{display:none!important}
 
 /* Kopf */
-header{background:var(--head);color:#fff;padding:18px 16px 22px}
+header{background:#59692f;color:#fff;padding:18px 16px 22px}
 header .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}
 header svg{flex:none}
 header h1{font-size:clamp(22px,5vw,32px);font-weight:900}
